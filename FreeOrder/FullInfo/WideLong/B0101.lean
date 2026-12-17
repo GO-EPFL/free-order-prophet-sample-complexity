@@ -1,0 +1,19 @@
+import FreeOrder.FullInfo.WordSyntax
+import FreeOrder.FullInfo.ShortRead
+import FreeOrder.FullInfo.WidePanel
+import FreeOrder.FullInfo.WideContract
+import FreeOrder.FullInfo.BatchLinks
+import FreeOrder.Certificate.PanelData
+open Cert Cert.Large
+namespace FreeOrder.FullInfo.Packed.GenWideLong
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 70000
+def q101xInput : Cubes := ⟨⟨⟨0x0400138000000000,true⟩,⟨0x0400144000000000,true⟩⟩,⟨⟨0x0400003333333333,true⟩,⟨0x040000570a3d70a4,true⟩⟩,⟨⟨0x0400010000000000,true⟩,⟨0x040019636c00001d,true⟩⟩,⟨⟨0x04000047a222ed88,true⟩,⟨0x040000800000005e,true⟩⟩⟩
+theorem q101xSmall : Oracle.Done pWide .long ⟨⟨21440476741632,22265110462464⟩,⟨219902325555,373833953444⟩,⟨1099511627776,27914804396061⟩,⟨307662876040,549755813982⟩⟩ 81 :=
+  Oracle.stop ⟨⟨⟨21440476741632,22265110462464⟩,⟨219902325555,373833953444⟩,⟨1099511627776,27914804396061⟩,⟨341400937002,549755813982⟩⟩,⟨1764,3737⟩,⟨1099511551167,1099511590291⟩,⟨11949443246967,22045208136909⟩,⟨2155,20955928⟩,⟨1099262923758,1099511582414⟩,⟨219902325555,9491033494665⟩,⟨1764,94877⟩,⟨341400937002,549755813982⟩,⟨341400937002,549755813982⟩,⟨13447140615,549755813982⟩,⟨117662886796,713163406755356⟩,⟨341400936814,549755813794⟩⟩ (by decide +kernel) (by decide +kernel)
+theorem q101xDone : Solved pWide .long 81 1 q101xInput := by
+  intro i hi
+  have h : i = 0 := by omega
+  rw [h,Oracle.equalBox_sound (x:=q101xInput.get 0) (y:=⟨⟨21440476741632,22265110462464⟩,⟨219902325555,373833953444⟩,⟨1099511627776,27914804396061⟩,⟨307662876040,549755813982⟩⟩) (by decide +kernel)]
+  exact q101xSmall
+end FreeOrder.FullInfo.Packed.GenWideLong

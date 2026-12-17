@@ -1,0 +1,111 @@
+import FreeOrder.FullInfo.AuxGrid.Page01
+import FreeOrder.FullInfo.AuxGrid.Page02
+import FreeOrder.FullInfo.PriceGrid.Page00
+import FreeOrder.FullInfo.PriceGrid.Page01
+import FreeOrder.FullInfo.PriceGrid.Page02
+import FreeOrder.FullInfo.PriceGrid.Page03
+import FreeOrder.FullInfo.PriceGrid.Page04
+import FreeOrder.FullInfo.PriceGrid.Page05
+import FreeOrder.FullInfo.PriceGrid.Page06
+import FreeOrder.FullInfo.SourceRoute
+import FreeOrder.FullInfo.PackedLeaves
+import FreeOrder.Certificate.PanelData
+open Cert Cert.Large
+namespace FreeOrder.FullInfo.Packed.GenSmall13
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 70000
+private def q113xRead1 : Source := ⟨0x0300000000000000000000000000000002d00,0x0400000cbed862d700000000000000000400000f5fbe1e87,0x0400000cbed86f8b00000000000000000400000f5fbe2cf0⟩
+private theorem q113xRead1Ok : q113xRead1.Valid 2 Sample.v :=
+  ((Grid.verified11264.1.slice (i:=256) (m:=1) (by decide +kernel)).append (Grid.verified12288.1.slice (i:=0) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead2 : Source := ⟨0x0360000000000000000000000000000003000,0x04000008c284c05a00000000000000000400000cbed862d7,0x04000008c284ca1e00000000000000000400000cbed86f8b⟩
+private theorem q113xRead2Ok : q113xRead2.Valid 2 Sample.v :=
+  ((Grid.verified12288.1.slice (i:=0) (m:=1) (by decide +kernel)).append (Grid.verified13824.1.slice (i:=0) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead3 : Source := ⟨0x07470000000000000000000000000000052d,0x040000a27215d46b0000000000000000040000b93f4812ad,0x040000a27215ef230000000000000000040000b93f482883⟩
+private theorem q113xRead3Ok : q113xRead3.Valid 2 Sample.v :=
+  ((Grid.verified1024.1.slice (i:=301) (m:=1) (by decide +kernel)).append (Grid.verified1536.1.slice (i:=327) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead4 : Source := ⟨0x07480000000000000000000000000000052e,0x040000a267ef04440000000000000000040000b933b47ac8,0x040000a267ef1efe0000000000000000040000b933b490a1⟩
+private theorem q113xRead4Ok : q113xRead4.Valid 2 Sample.v :=
+  ((Grid.verified1024.1.slice (i:=302) (m:=1) (by decide +kernel)).append (Grid.verified1536.1.slice (i:=328) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead5 : Source := ⟨0x029900000000000000000000000000000296,0x040000d9a2d0afb10000000000000000040000d9cba30a70,0x040000d9a2d0bcb40000000000000000040000d9cba31767⟩
+private theorem q113xRead5Ok : q113xRead5.Valid 2 Sample.v :=
+  ((Grid.verified512.1.slice (i:=150) (m:=1) (by decide +kernel)).append (Grid.verified512.1.slice (i:=153) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead6 : Source := ⟨0x029a00000000000000000000000000000297,0x040000d99536ef730000000000000000040000d9be06bd22,0x040000d99536fc7b0000000000000000040000d9be06ca1d⟩
+private theorem q113xRead6Ok : q113xRead6.Valid 2 Sample.v :=
+  ((Grid.verified512.1.slice (i:=151) (m:=1) (by decide +kernel)).append (Grid.verified512.1.slice (i:=154) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead7 : Source := ⟨0x024aa0000000000000000000000000000247a,0x04000019e2a01c9a00000000000000000400001a30bced9a,0x04000019e2a0309500000000000000000400001a30bd01b9⟩
+private theorem q113xRead7Ok : q113xRead7.Valid 2 Sample.v :=
+  ((Grid.verified9216.1.slice (i:=122) (m:=1) (by decide +kernel)).append (Grid.verified9216.1.slice (i:=170) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead8 : Source := ⟨0x0247a000000000000000000000000000024aa,0x0400001a30bced9a000000000000000004000019e2a01c9a,0x0400001a30bd01b9000000000000000004000019e2a03095⟩
+private theorem q113xRead8Ok : q113xRead8.Valid 2 Sample.v :=
+  q113xRead7Ok.ordered (stages:=[⟨1,0x01⟩]) (by decide +kernel)
+private def q113xRead9 : Source := ⟨0x02eb900000000000000000000000000002ad3,0x0400000dce02e61b0000000000000000040000119d0c25c5,0x0400000dce02f3840000000000000000040000119d0c3586⟩
+private theorem q113xRead9Ok : q113xRead9.Valid 2 Sample.v :=
+  ((Grid.verified10752.1.slice (i:=211) (m:=1) (by decide +kernel)).append (Grid.verified11776.1.slice (i:=185) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead10 : Source := ⟨0x07470000000000000000000000000000052d,0x04000095d4739bc300000000000000000400008efe9b676d,0x04000095d474dc7900000000000000000400008efe9cf5e5⟩
+private theorem q113xRead10Ok : q113xRead10.Valid 2 Sample.phi :=
+  ((Grid.certified1280.phi.slice (i:=45) (m:=1) (by decide +kernel)).append (Grid.certified1792.phi.slice (i:=71) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead11 : Source := ⟨0x07470000000000000000000000000000052d,0x04000035d6d8aef800000000000000000400003249d82204,0x04000035d6dcf08000000000000000000400003249e03324⟩
+private theorem q113xRead11Ok : q113xRead11.Valid 2 Sample.dphi :=
+  ((Grid.certified1280.dphi.slice (i:=45) (m:=1) (by decide +kernel)).append (Grid.certified1792.dphi.slice (i:=71) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead12 : Source := ⟨0x07480000000000000000000000000000052e,0x04000035d89afe860000000000000000040000324b777adc,0x04000035d89f3ef70000000000000000040000324b7f88f5⟩
+private theorem q113xRead12Ok : q113xRead12.Valid 2 Sample.dphi :=
+  ((Grid.certified1280.dphi.slice (i:=46) (m:=1) (by decide +kernel)).append (Grid.certified1792.dphi.slice (i:=72) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead13 : Source := ⟨0x0b8500000000000000000000000000000855,0x040000a5267f196f00000000000000000400009970db471c,0x040000a526801dd400000000000000000400009970dc7115⟩
+private theorem q113xRead13Ok : q113xRead13.Valid 2 Sample.phi :=
+  ((Grid.certified2048.phi.slice (i:=85) (m:=1) (by decide +kernel)).append (Grid.certified2816.phi.slice (i:=133) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead14 : Source := ⟨0x0b8500000000000000000000000000000855,0x0400003df35e5f0f000000000000000004000037bb90ef06,0x0400003df3602e06000000000000000004000037bb943d74⟩
+private theorem q113xRead14Ok : q113xRead14.Valid 2 Sample.dphi :=
+  ((Grid.certified2048.dphi.slice (i:=85) (m:=1) (by decide +kernel)).append (Grid.certified2816.dphi.slice (i:=133) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead15 : Source := ⟨0x0b8600000000000000000000000000000856,0x0400003df571918a000000000000000004000037bd660151,0x0400003df5736037000000000000000004000037bd694efd⟩
+private theorem q113xRead15Ok : q113xRead15.Valid 2 Sample.dphi :=
+  ((Grid.certified2048.dphi.slice (i:=86) (m:=1) (by decide +kernel)).append (Grid.certified2816.dphi.slice (i:=134) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead16 : Source := ⟨0x07470000000000000000000000000000052d,0x040000cdb06314ff0000000000000000040000dab838b342,0x040000cdb0634fbf0000000000000000040000dab838f6c4⟩
+private theorem q113xRead16Ok : q113xRead16.Valid 2 Sample.sinc :=
+  ((Grid.certified1280.sinc.slice (i:=45) (m:=1) (by decide +kernel)).append (Grid.certified1792.sinc.slice (i:=71) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead17 : Source := ⟨0x0b8600000000000000000000000000000856,0x040000b6788757a60000000000000000040000c787a369b7,0x040000b6788784110000000000000000040000c787a3a07a⟩
+private theorem q113xRead17Ok : q113xRead17.Valid 2 Sample.sinc :=
+  ((Grid.certified2048.sinc.slice (i:=86) (m:=1) (by decide +kernel)).append (Grid.certified2816.sinc.slice (i:=134) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead18 : Source := ⟨0x07470000000000000000000000000000052d,0x0400007dd68ae0c300000000000000000400007ee5364a81,0x0400007dd68b0cbf00000000000000000400007ee53677f5⟩
+private theorem q113xRead18Ok : q113xRead18.Valid 2 Sample.th :=
+  ((Grid.certified1280.th.slice (i:=45) (m:=1) (by decide +kernel)).append (Grid.certified1792.th.slice (i:=71) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead19 : Source := ⟨0x0b8600000000000000000000000000000856,0x0400007abd62652000000000000000000400007d2e608007,0x0400007abd628d5300000000000000000400007d2e60ab24⟩
+private theorem q113xRead19Ok : q113xRead19.Valid 2 Sample.th :=
+  ((Grid.certified2048.th.slice (i:=86) (m:=1) (by decide +kernel)).append (Grid.certified2816.th.slice (i:=134) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead20 : Source := ⟨0x0330000000000000000000000000000002e80,0x0400000a90fe64bc00000000000000000400000dff88d2a0,0x0400000a90fe6fe400000000000000000400000dff88e029⟩
+private theorem q113xRead20Ok : q113xRead20.Valid 2 Sample.v :=
+  ((Grid.verified11776.1.slice (i:=128) (m:=1) (by decide +kernel)).append (Grid.verified12800.1.slice (i:=256) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead21 : Source := ⟨0x0300000000000000000000000000000002d00,0x040001e82083c1420000000000000000040001d68d9f58e8,0x040001e8264e7aa80000000000000000040001d693adf46c⟩
+private theorem q113xRead21Ok : q113xRead21.Valid 2 Sample.U :=
+  ((Grid.verified11264.2.slice (i:=256) (m:=1) (by decide +kernel)).append (Grid.verified12288.2.slice (i:=0) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead22 : Source := ⟨0x0360100000000000000000000000000003001,0x040002088e536d4f0000000000000000040001e8263bd4db,0x040002089377e98e0000000000000000040001e82c0675a2⟩
+private theorem q113xRead22Ok : q113xRead22.Valid 2 Sample.U :=
+  ((Grid.verified12288.2.slice (i:=1) (m:=1) (by decide +kernel)).append (Grid.verified13824.2.slice (i:=1) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead23 : Source := ⟨0x0330000000000000000000000000000002e80,0x040001f8d35a51510000000000000000040001df70f1c492,0x040001f8d8d61cbb0000000000000000040001df76dffc3e⟩
+private theorem q113xRead23Ok : q113xRead23.Valid 2 Sample.U :=
+  ((Grid.verified11776.2.slice (i:=128) (m:=1) (by decide +kernel)).append (Grid.verified12800.2.slice (i:=256) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead24 : Source := ⟨0x0330100000000000000000000000000002e81,0x040001f8d8c26ca00000000000000000040001df76cddeac,0x040001f8de3e1c310000000000000000040001df7cbbffad⟩
+private theorem q113xRead24Ok : q113xRead24.Valid 2 Sample.U :=
+  ((Grid.verified11776.2.slice (i:=129) (m:=1) (by decide +kernel)).append (Grid.verified12800.2.slice (i:=257) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead25 : Source := ⟨0x0c2d00000000000000000000000000000ade,0x040000779ac59214000000000000000004000081cc3fbcf9,0x040000779ac5b274000000000000000004000081cc3fdc76⟩
+private theorem q113xRead25Ok : q113xRead25.Valid 2 Sample.v :=
+  ((Grid.verified2560.1.slice (i:=222) (m:=1) (by decide +kernel)).append (Grid.verified3072.1.slice (i:=45) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead26 : Source := ⟨0x041100000000000000000000000000000268,0x040000c68c17dca10000000000000000040000dc4153fc13,0x040000c68c17ef1c0000000000000000040000dc41540847⟩
+private theorem q113xRead26Ok : q113xRead26.Valid 2 Sample.v :=
+  ((Grid.verified512.1.slice (i:=104) (m:=1) (by decide +kernel)).append (Grid.verified1024.1.slice (i:=17) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead27 : Source := ⟨0x0b8500000000000000000000000000000855,0x0400007c9cbaf3a5000000000000000004000098153627a0,0x0400007c9cbb13a100000000000000000400009815364425⟩
+private theorem q113xRead27Ok : q113xRead27.Valid 2 Sample.v :=
+  ((Grid.verified2048.1.slice (i:=85) (m:=1) (by decide +kernel)).append (Grid.verified2560.1.slice (i:=389) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead28 : Source := ⟨0x0ec800000000000000000000000000000962,0x04000065a18dece400000000000000000400008e6a7882b9,0x04000065a18e0e0500000000000000000400008e6a78a0b2⟩
+private theorem q113xRead28Ok : q113xRead28.Valid 2 Sample.v :=
+  ((Grid.verified2048.1.slice (i:=354) (m:=1) (by decide +kernel)).append (Grid.verified3584.1.slice (i:=200) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+private def q113xRead29 : Source := ⟨0x01846000000000000000000000000000013cb,0x0400003827468c5e00000000000000000400004a4ce9b757,0x040000382746a9b700000000000000000400004a4ce9d754⟩
+private theorem q113xRead29Ok : q113xRead29.Valid 2 Sample.v :=
+  ((Grid.verified4608.1.slice (i:=459) (m:=1) (by decide +kernel)).append (Grid.verified6144.1.slice (i:=70) (m:=1) (by decide +kernel))).rewrite (by decide +kernel)
+def q113xInput : Cubes := ⟨⟨⟨0x04000300000000000000000000000000040002d000000000,true⟩,⟨0x040003600000000000000000000000000400030000000000,true⟩⟩,⟨⟨0x040000999999999900000000000000000400007ae147ae14,true⟩,⟨0x040000b851eb851f0000000000000000040000b851eb851f,true⟩⟩,⟨⟨0x040000b9aeaaaaaa0000000000000000040000961c71c71c,true⟩,⟨0x04000100000000000000000000000000040000b93471c71c,true⟩⟩,⟨⟨0x040000590d11702c00000000000000000400007aff3a1370,true⟩,⟨0x040000943d6416770000000000000000040000cdf96093ed,true⟩⟩⟩
+def q113xLeaf : LeafData := ⟨⟨⟨q113xRead1,q113xRead2⟩,⟨⟨0x0400007470000000000000000000000004000052d0000000,true⟩,⟨q113xRead3,q113xRead4⟩⟩,⟨⟨0x040000299000000000000000000000000400002960000000,true⟩,⟨q113xRead5,q113xRead6⟩⟩,⟨0x040001638e38e38d0000000000000000040001638e38e38d,0x040001aaaaaaaaad00000000000000000400021555555558⟩,⟨q113xRead8,q113xRead9⟩,⟨⟨q113xRead10,⟨q113xRead11,q113xRead12⟩⟩,⟨q113xRead13,⟨q113xRead14,q113xRead15⟩⟩⟩,⟨q113xRead16,q113xRead17⟩,⟨q113xRead18,q113xRead19⟩,⟨⟨0x04000100bf205b1c00000000000000000400010137b5b3f4,0x04000102b4e3fe8b000000000000000004000102a4d22b99⟩,⟨0x040000c530cdfd5e0000000000000000040000bb365c75e9,0x040000f77c8c36b10000000000000000040001214e26d160⟩,⟨0x0400010000000000000000000000000004000161db576c37,0x04000160f26bd7140000000000000000040001b495514a7a⟩,⟨0x040000a2c32411440000000000000000040000b98e160c7c,true⟩,⟨0x040000b37bee297d0000000000000000040000994d6cad3b,true⟩⟩⟩,⟨⟨q113xRead20,none⟩,⟨⟨q113xRead21,q113xRead22⟩,⟨q113xRead23,q113xRead24⟩,q113xRead25,q113xRead26,⟨0x0400010911f8d9d200000000000000000400010d69cde6ef,0x0400010d69cdf5010000000000000000040001105b343b5d⟩,⟨0x040001d983e1f5520000000000000000040001c0c53cc99d,0x040001d983ed70300000000000000000040001c0c547195a⟩,⟨0x040002092dff6a2c0000000000000000040001d983e2a32a,0x040002092e0d52790000000000000000040001d983ee1e08⟩⟩,⟨⟨0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000⟩,⟨0x04000094d653594d0000000000000000040000a85298b0b9,0x040000aff710742b0000000000000000040000c16db36730,0x040000a31fcd742c0000000000000000040000b7c8678d24,0x040000a31fcd742d0000000000000000040000b7c8678d25⟩,⟨0x040000c51de632200000000000000000040000bc309d8e6c,0x040000d464cad7e00000000000000000040000c51de65f51,0x040000cd2f91ca220000000000000000040000c0c2560f64,0x040000cd2f91ca230000000000000000040000c0c2560f65⟩,⟨0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000,0x040000000000000000000000000000000400000000000000⟩,⟨0x040000f3dbe5d96c0000000000000000040000f55737eeed,0x040000f9ccd851ae0000000000000000040000f8bd07d9ee,0x040000f732bd01470000000000000000040000f7263b79af,0x040000f732bd01480000000000000000040000f7263b79b0⟩⟩,⟨0x040001d983e1f5520000000000000000040001c0c53cc99d,0x040002092e0d52790000000000000000040001d983ee1e08,0x040001f1bcb105080000000000000000040001cd30f2dfe5,0x040001f1bcb105090000000000000000040001cd30f2dfe6⟩,⟨0x04001415e5b108a40000000000000000040017043e99a048,0x0400284a9f4beed300000000000000000400224102731c60,0x04001c15bf2bc5b5000000000000000004001beca654bb74,0x04001c15bf2bc5b6000000000000000004001beca654bb75⟩,⟨⟨0x040001638e38e38d0000000000000000040001638e38e38d,0x040001aaaaaaaaad00000000000000000400021555555558,0x04000183e0f83e0f0000000000000000040001aaaaaaaaac,0x04000183e0f83e100000000000000000040001aaaaaaaaad⟩,⟨0x040001000000000000000000000000000400010000000000,0x040001000000000000000000000000000400010000000000,0x040001000000000000000000000000000400010000000000,0x040001000000000000000000000000000400010000000000⟩,0x04001415e5b108a40000000000000000040017043e99a048,0x0400284a9f4beed300000000000000000400224102731c60⟩⟩,none⟩
+theorem q113xLeafValid : q113xLeaf.Valid 2 := ⟨⟨⟨q113xRead1Ok,q113xRead2Ok⟩,⟨q113xRead3Ok,q113xRead4Ok⟩,⟨q113xRead5Ok,q113xRead6Ok⟩,⟨q113xRead8Ok,q113xRead9Ok⟩,⟨⟨q113xRead10Ok,⟨q113xRead11Ok,q113xRead12Ok⟩⟩,⟨q113xRead13Ok,⟨q113xRead14Ok,q113xRead15Ok⟩⟩⟩,⟨q113xRead16Ok,q113xRead17Ok⟩,⟨q113xRead18Ok,q113xRead19Ok⟩⟩,⟨⟨q113xRead20Ok,(by intro t ht; cases ht)⟩,⟨⟨q113xRead21Ok,q113xRead22Ok⟩,⟨q113xRead23Ok,q113xRead24Ok⟩,q113xRead25Ok,q113xRead26Ok⟩⟩,(by intro t ht; cases ht)⟩
+def q113xPay : BasicRead := ⟨⟨q113xRead3,q113xRead27⟩,⟨q113xRead28,q113xRead29⟩,(.left ⟨0x0400005ca9bfa59b000000000000000004000066b6bad0dc,0x0400007d12e2d90000000000000000000400007c46cdaa64⟩ ⟨⟨0x040001207d2ec803000000000000000004000100873417be,0x0400014ce297d3480000000000000000040001496be48c13⟩,⟨0x04000081338c77970000000000000000040000843ebc67a3,0x040000b7df74cd280000000000000000040000cfeb1f865c⟩⟩ ⟨⟨0x040001292caed97e00000000000000000400010597565d84,0x040001a84b72a4f00000000000000000040001b7d0def1a1⟩,⟨0x0400005c731483c3000000000000000004000058cfe181c8,0x040000b37ca35b100000000000000000040000cd7695c028⟩⟩ ⟨⟨0x040001315c08feb400000000000000000400010d6ffc1403,0x040001f105d8dee80000000000000000040002243f1a3036⟩,⟨0x040000487ce1a13300000000000000000400003ecb1fc27d,0x040000af6e09ac5f0000000000000000040000c9ae35361e⟩⟩),⟨0x040001f2c8d25ce000000000000000000400027687b6d004,0x040001f2c8d25ce100000000000000000400027687b6d005⟩,⟨0x04001415e5b108a40000000000000000040010a6c854830e,0x04001415e5b108a50000000000000000040010a6c854830f⟩⟩
+theorem q113xPayValid : q113xPay.Valid 2 := ⟨⟨q113xRead3Ok,q113xRead27Ok⟩,⟨q113xRead28Ok,q113xRead29Ok⟩⟩
+theorem q113xCheck : q113xLeaf.basic 2 p13 .small q113xInput q113xPay = true := by decide +kernel
+theorem q113xDone  : Solved p13 .small 81 2 q113xInput := q113xLeafValid.basic q113xPayValid q113xCheck
+end FreeOrder.FullInfo.Packed.GenSmall13

@@ -1,0 +1,17 @@
+Lean 4.32.2
+
+lean -j1 -DautoImplicit=false -DwarningAsError=true scripts/Headline.lean
+Checked the exact statement of FreeOrder.uniform_budget_bounds.
+Checked the exact statement of FreeOrder.finite_budget_bounds.
+Checked the exact statement of FreeOrder.full_information_constant.
+'FreeOrder.full_information_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeOrder.uniform_budget_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeOrder.finite_budget_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j1 -DautoImplicit=false -DwarningAsError=true scripts/Lower.lean
+'check_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FreeOrder.Lower.finite_lower_at_iid_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean -j1 -DautoImplicit=false -DwarningAsError=true --run scripts/CheckAxioms.lean
+Verified 1155809 project declarations in 7343 source modules.
+Allowed axioms only: propext, Classical.choice, Quot.sound.

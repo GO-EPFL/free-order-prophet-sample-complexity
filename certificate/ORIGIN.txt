@@ -1,0 +1,31 @@
+Computational certificate for the full-information inequality
+
+The rank allocation, the choice of prefix bounds, the single-variable
+potential and the coefficient tables in Appendices A-C are based on
+the public-domain mathematical materials made available by Anonymous
+through Evidence Press. The authors of that certificate also supplied
+the original binary64 verifier. The gap identity in Section 4 adapts
+the integral comparison in those materials to a positive duration
+payment. We include the arguments and the mathematical inputs here
+so that the proof can be checked entirely offline.
+
+Upstream software and data archive
+https://github.com/ipitchford/sharp-free-order-prophet
+Source snapshot of 14 December 2026, identified by the input hashes in SHA256SUMS.
+The numerical inputs are proof/data/s00.txt through s14.txt.
+The inputs are unchanged. The six C++ headers differ only in trailing
+whitespace. In verify.cpp
+the traversal of the 45 large-weight roots has been parallelized
+across six workers. Each worker checks the same closed boxes using
+the original arithmetic. For each root the diagnostic line immediately
+preceding its counts gives its left endpoint and part. The print order
+may differ across runs. No compiled program is distributed.
+
+The mathematical inputs carry the CC0 dedication in LICENSE.
+The code carries the MIT notice in LICENSE-CODE. LICENSES.md preserves
+the original scope statement, including items not required or included
+in this reduced distribution.
+
+The accompanying verify-clock.py is a separate exact rational check
+of the comparisons in Section 5 and Appendix A. It is independent of
+the interval traversal.

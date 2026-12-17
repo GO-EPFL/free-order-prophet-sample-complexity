@@ -1,0 +1,936 @@
+import FreeOrder.FullInfo.TwoPost.B0001
+import FreeOrder.FullInfo.TwoPost.B0002
+import FreeOrder.FullInfo.TwoPost.B0003
+import FreeOrder.FullInfo.TwoPost.B0004
+import FreeOrder.FullInfo.TwoPost.B0005
+import FreeOrder.FullInfo.TwoPost.B0006
+import FreeOrder.FullInfo.TwoPost.B0007
+import FreeOrder.FullInfo.TwoPost.B0008
+import FreeOrder.FullInfo.TwoPost.B0009
+import FreeOrder.FullInfo.TwoPost.B0010
+import FreeOrder.FullInfo.TwoPost.B0011
+import FreeOrder.FullInfo.TwoPost.B0012
+import FreeOrder.FullInfo.TwoPost.B0013
+import FreeOrder.FullInfo.TwoPost.B0014
+import FreeOrder.FullInfo.TwoPost.B0015
+import FreeOrder.FullInfo.TwoPost.B0016
+import FreeOrder.FullInfo.TwoPost.B0017
+import FreeOrder.FullInfo.TwoPost.B0018
+import FreeOrder.FullInfo.TwoPost.B0019
+import FreeOrder.FullInfo.TwoPost.B0020
+import FreeOrder.FullInfo.TwoPost.B0021
+import FreeOrder.FullInfo.TwoPost.B0022
+import FreeOrder.FullInfo.TwoPost.B0023
+import FreeOrder.FullInfo.TwoPost.B0024
+import FreeOrder.FullInfo.TwoPost.B0025
+import FreeOrder.FullInfo.TwoPost.B0026
+import FreeOrder.FullInfo.TwoPost.B0027
+import FreeOrder.FullInfo.TwoPost.B0028
+import FreeOrder.FullInfo.TwoPost.B0029
+import FreeOrder.FullInfo.TwoPost.B0030
+import FreeOrder.FullInfo.TwoPost.B0031
+import FreeOrder.FullInfo.TwoPost.B0032
+import FreeOrder.FullInfo.TwoPost.B0033
+import FreeOrder.FullInfo.TwoPost.Raw000
+import FreeOrder.FullInfo.MiddleTwo
+import FreeOrder.FullInfo.WideContract
+import FreeOrder.FullInfo.RawFork
+import FreeOrder.Certificate.PanelData
+open Cert Cert.Large
+namespace FreeOrder.FullInfo.Packed.GenTwoPost
+set_option maxHeartbeats 80000000
+set_option maxRecDepth 70000
+def z1 : Cubes := (q1xInput.drop 0)
+theorem z1Ok : Cover pMiddleTwo .post 9 z1 :=
+  (q1xDone.slice (a:=0) (m:=9) (by decide +kernel)).cover
+def z2 : Cubes := (q17xInput.drop 0)
+theorem z2Ok : Cover pMiddleTwo .post 7 z2 :=
+  (q17xDone.slice (a:=0) (m:=7) (by decide +kernel)).cover
+def z3 : Cubes := z1.append 9 z2
+theorem z3Ok : Cover pMiddleTwo .post 16 z3 :=
+  z1Ok.append z2Ok
+def z4 : Cubes := (q1xInput.drop 9)
+theorem z4Ok : Cover pMiddleTwo .post 16 z4 :=
+  (q1xDone.slice (a:=9) (m:=16) (by decide +kernel)).cover
+def z5 : Cubes := (q17xInput.drop 7)
+theorem z5Ok : Cover pMiddleTwo .post 18 z5 :=
+  (q17xDone.slice (a:=7) (m:=18) (by decide +kernel)).cover
+def z6 : Cubes := (q34xInput.drop 0)
+theorem z6Ok : Cover pMiddleTwo .post 7 z6 :=
+  (q34xDone.slice (offset:=0) (m:=7) (by decide +kernel)).apply (z3Ok.routeTo (v:=(q34xLeft.drop 0)) (code:=0x00080006000d0003000a00020000) (by decide +kernel) (by decide +kernel)) (z3Ok.routeTo (v:=(q34xRight.drop 0)) (code:=0x000f0007000e0004000b00090001) (by decide +kernel) (by decide +kernel))
+def z7 : Cubes := (q39xInput.drop 0)
+theorem z7Ok : Cover pMiddleTwo .post 1 z7 :=
+  (q39xDone.slice (offset:=0) (m:=1) (by decide +kernel)).apply (z3Ok.routeTo (v:=(q39xLeft.drop 0)) (code:=0x000c) (by decide +kernel) (by decide +kernel)) (z3Ok.routeTo (v:=(q39xRight.drop 0)) (code:=0x0005) (by decide +kernel) (by decide +kernel))
+def z8 : Cubes := z4.append 16 z5
+theorem z8Ok : Cover pMiddleTwo .post 34 z8 :=
+  z4Ok.append z5Ok
+def z9 : Cubes := z6.append 7 z7
+theorem z9Ok : Cover pMiddleTwo .post 8 z9 :=
+  z6Ok.append z7Ok
+def z10 : Cubes := z8.append 34 z9
+theorem z10Ok : Cover pMiddleTwo .post 42 z10 :=
+  z8Ok.append z9Ok
+def z11 : Cubes := (q1xInput.drop 25)
+theorem z11Ok : Cover pMiddleTwo .post 32 z11 :=
+  (q1xDone.slice (a:=25) (m:=32) (by decide +kernel)).cover
+def z12 : Cubes := (q17xInput.drop 25)
+theorem z12Ok : Cover pMiddleTwo .post 107 z12 :=
+  (q17xDone.slice (a:=25) (m:=107) (by decide +kernel)).cover
+def z13 : Cubes := (q28xInput.drop 0)
+theorem z13Ok : Cover pMiddleTwo .post 1 z13 :=
+  (q28xDone.slice (a:=0) (m:=1) (by decide +kernel)).cover
+def z14 : Cubes := (q29xInput.drop 0)
+theorem z14Ok : Cover pMiddleTwo .post 1 z14 :=
+  (q29xDone.slice (a:=0) (m:=1) (by decide +kernel)).cover
+def z15 : Cubes := (q34xInput.drop 7)
+theorem z15Ok : Cover pMiddleTwo .post 11 z15 :=
+  (q34xDone.slice (offset:=7) (m:=11) (by decide +kernel)).apply (z10Ok.routeTo (v:=(q34xLeft.drop 7)) (code:=0x000e0020000a00080006001700040013000200100000) (by decide +kernel) (by decide +kernel)) (z10Ok.routeTo (v:=(q34xRight.drop 7)) (code:=0x000f0021000c00090007001800050014000300110001) (by decide +kernel) (by decide +kernel))
+def z16 : Cubes := (q42xInput.drop 0)
+theorem z16Ok : Cover pMiddleTwo .post 10 z16 :=
+  (q42xDone.slice (offset:=0) (m:=10) (by decide +kernel)).apply (z10Ok.routeTo (v:=(q42xLeft.drop 0)) (code:=0x001f001e001d001c001b001a0019001600150012) (by decide +kernel) (by decide +kernel)) (z10Ok.routeTo (v:=(q42xRight.drop 0)) (code:=0x000d00280027000b002600290025002400230022) (by decide +kernel) (by decide +kernel))
+def z17 : Cubes := z11.append 32 z12
+theorem z17Ok : Cover pMiddleTwo .post 139 z17 :=
+  z11Ok.append z12Ok
+def z18 : Cubes := z13.append 1 z14
+theorem z18Ok : Cover pMiddleTwo .post 2 z18 :=
+  z13Ok.append z14Ok
+def z19 : Cubes := z15.append 11 z16
+theorem z19Ok : Cover pMiddleTwo .post 21 z19 :=
+  z15Ok.append z16Ok
+def z20 : Cubes := z17.append 139 z18
+theorem z20Ok : Cover pMiddleTwo .post 141 z20 :=
+  z17Ok.append z18Ok
+def z21 : Cubes := z20.append 141 z19
+theorem z21Ok : Cover pMiddleTwo .post 162 z21 :=
+  z20Ok.append z19Ok
+def z22 : Cubes := (q1xInput.drop 57)
+theorem z22Ok : Cover pMiddleTwo .post 98 z22 :=
+  (q1xDone.slice (a:=57) (m:=98) (by decide +kernel)).cover
+def z23 : Cubes := (q17xInput.drop 132)
+theorem z23Ok : Cover pMiddleTwo .post 60 z23 :=
+  (q17xDone.slice (a:=132) (m:=60) (by decide +kernel)).cover
+def z24 : Cubes := q18xInput
+theorem z24Ok : Cover pMiddleTwo .post 192 z24 :=
+  q18xDone.cover
+def z25 : Cubes := (q19xInput.drop 0)
+theorem z25Ok : Cover pMiddleTwo .post 111 z25 :=
+  (q19xDone.slice (a:=0) (m:=111) (by decide +kernel)).cover
+def z26 : Cubes := (q29xInput.drop 1)
+theorem z26Ok : Cover pMiddleTwo .post 2 z26 :=
+  (q29xDone.slice (a:=1) (m:=2) (by decide +kernel)).cover
+def z27 : Cubes := (q34xInput.drop 18)
+theorem z27Ok : Cover pMiddleTwo .post 52 z27 :=
+  (q34xDone.slice (offset:=18) (m:=52) (by decide +kernel)).apply (z21Ok.routeTo (v:=(q34xLeft.drop 18)) (code:=0x00890087008500830081007f007d007b0079007400720070006e006c006a00680066006400620060005e005c005a00580056001c001a00540051004f004c004a004700450042004000170015003c00380037003600340033003100300011000f000d002b00270025) (by decide +kernel) (by decide +kernel)) (z21Ok.routeTo (v:=(q34xRight.drop 18)) (code:=0x008a00880086008400820080007e007c007a007500730071006f006d006b00690067006500630061005f005d005b00590057001d001b005500520050004d004b00480046004300410018001600530039004e0049003500440032003f00120010000e002c00280026) (by decide +kernel) (by decide +kernel))
+def z28 : Cubes := (q39xInput.drop 1)
+theorem z28Ok : Cover pMiddleTwo .post 24 z28 :=
+  (q39xDone.slice (offset:=1) (m:=24) (by decide +kernel)).apply (z21Ok.routeTo (v:=(q39xLeft.drop 1)) (code:=0x0076009600a10095003e003d009d003b003a009c009b002f002e002d002a00900098008f002900240023002200210020) (by decide +kernel) (by decide +kernel)) (z21Ok.routeTo (v:=(q39xRight.drop 1)) (code:=0x0097001f001e001900a0009f009e00940014009300130092009a0099000c00910005008b00040003008e008d00010000) (by decide +kernel) (by decide +kernel))
+def z29 : Cubes := (q42xInput.drop 10)
+theorem z29Ok : Cover pMiddleTwo .post 5 z29 :=
+  (q42xDone.slice (offset:=10) (m:=5) (by decide +kernel)).apply (z21Ok.routeTo (v:=(q42xLeft.drop 10)) (code:=0x00770008000700060002) (by decide +kernel) (by decide +kernel)) (z21Ok.routeTo (v:=(q42xRight.drop 10)) (code:=0x0078000b000a0009008c) (by decide +kernel) (by decide +kernel))
+def z30 : Cubes := z22.append 98 z23
+theorem z30Ok : Cover pMiddleTwo .post 158 z30 :=
+  z22Ok.append z23Ok
+def z31 : Cubes := z24.append 192 z25
+theorem z31Ok : Cover pMiddleTwo .post 303 z31 :=
+  z24Ok.append z25Ok
+def z32 : Cubes := z26.append 2 z27
+theorem z32Ok : Cover pMiddleTwo .post 54 z32 :=
+  z26Ok.append z27Ok
+def z33 : Cubes := z28.append 24 z29
+theorem z33Ok : Cover pMiddleTwo .post 29 z33 :=
+  z28Ok.append z29Ok
+def z34 : Cubes := z30.append 158 z31
+theorem z34Ok : Cover pMiddleTwo .post 461 z34 :=
+  z30Ok.append z31Ok
+def z35 : Cubes := z32.append 54 z33
+theorem z35Ok : Cover pMiddleTwo .post 83 z35 :=
+  z32Ok.append z33Ok
+def z36 : Cubes := z34.append 461 z35
+theorem z36Ok : Cover pMiddleTwo .post 544 z36 :=
+  z34Ok.append z35Ok
+def z37 : Cubes := (q1xInput.drop 155)
+theorem z37Ok : Cover pMiddleTwo .post 37 z37 :=
+  (q1xDone.slice (a:=155) (m:=37) (by decide +kernel)).cover
+def z38 : Cubes := q2xInput
+theorem z38Ok : Cover pMiddleTwo .post 192 z38 :=
+  q2xDone.cover
+def z39 : Cubes := (q3xInput.drop 0)
+theorem z39Ok : Cover pMiddleTwo .post 14 z39 :=
+  (q3xDone.slice (a:=0) (m:=14) (by decide +kernel)).cover
+def z40 : Cubes := (q19xInput.drop 111)
+theorem z40Ok : Cover pMiddleTwo .post 81 z40 :=
+  (q19xDone.slice (a:=111) (m:=81) (by decide +kernel)).cover
+def z41 : Cubes := q20xInput
+theorem z41Ok : Cover pMiddleTwo .post 192 z41 :=
+  q20xDone.cover
+def z42 : Cubes := q21xInput
+theorem z42Ok : Cover pMiddleTwo .post 192 z42 :=
+  q21xDone.cover
+def z43 : Cubes := (q22xInput.drop 0)
+theorem z43Ok : Cover pMiddleTwo .post 121 z43 :=
+  (q22xDone.slice (a:=0) (m:=121) (by decide +kernel)).cover
+def z44 : Cubes := (q28xInput.drop 1)
+theorem z44Ok : Cover pMiddleTwo .post 2 z44 :=
+  (q28xDone.slice (a:=1) (m:=2) (by decide +kernel)).cover
+def z45 : Cubes := (q29xInput.drop 3)
+theorem z45Ok : Cover pMiddleTwo .post 3 z45 :=
+  (q29xDone.slice (a:=3) (m:=3) (by decide +kernel)).cover
+def z46 : Cubes := (q34xInput.drop 70)
+theorem z46Ok : Cover pMiddleTwo .post 132 z46 :=
+  (q34xDone.slice (offset:=70) (m:=132) (by decide +kernel)).apply (z36Ok.routeTo (v:=(q34xLeft.drop 70)) (code:=0x005f005c01cb005a01ca01c80058005601c7005400520050004e004c01c501c301c101bf01bd01bb01b701b501b1004600450041003f003d01a201a0019d019b019801960193017d003a0038003600330031017a01780176017401730171014d014b002d00280027002501450143013f013d013b01390137013501330111010f010e010c010b0109001d01e70103010100ff00fd00e400e100df001c001a021500dd0017001500d900d700d300d100cf00cc00c800ae00ac00ab00a900a700a50211000f000e000c020f00a400a3009f009a0098009600940092008e008c0087008500820080007e007c007a00780076000701cf000500720070006e006c02050067006600020000) (by decide +kernel) (by decide +kernel)) (z36Ok.routeTo (v:=(q34xRight.drop 70)) (code:=0x0060005d01cc0061005901c9005e00570055005b00530051004f004d01c601c401c201c001be01bc01b801b601b2004b004a00490040003e01a301a1019e019c019901970194003c003b0039003700340032017b019f01770175019a0172014e002f002e002900300026014601440140013e013c013a013801360134014c0110014a010d0149010a001e010701040102010000fe00e500e200e0001f001b021600de0018001600da00d800fc00d200d000cd00c900af00ad00e300aa00a800a60214001000dc001401db00d600d500a0009b0099009700950093008f008d0088008600830081007f007d007b00790077000801d0000600730071006f006d02060068006a00620001) (by decide +kernel) (by decide +kernel))
+def z47 : Cubes := (q39xInput.drop 25)
+theorem z47Ok : Cover pMiddleTwo .post 79 z47 :=
+  (q39xDone.slice (offset:=25) (m:=79) (by decide +kernel)).apply (z36Ok.routeTo (v:=(q39xLeft.drop 25)) (code:=0x01af01aa01a9004701a601a5004300420192018f018e018b018a01870186018301820180017e017c016c016b02020168020001650161015d015c015b01570156015501530151014f0148012f012e012d0120011f011e011a011901180116011401120021010800f900f800ed00ec00e900e800e601da00c600c500c100bc00ba00b900b800b400b300b200b0001201d200a20090008a008402070203006b) (by decide +kernel) (by decide +kernel)) (z36Ok.routeTo (v:=(q39xRight.drop 25)) (code:=0x01b301ad01ac004801a801a7004401a4019501910190018d018c01890188018501840181017f00350170016f016d016a016901660163015e01fb01fa015a01590158015401520150002c01320131013001ec01eb01ea011d011c011b0117011501130024002000fb00fa00ef00ee00eb00ea00e700cb00ca00c700c400c001d500bd00bb00b700b600b500b101ce0011000d0091008b0089021c021b0004) (by decide +kernel) (by decide +kernel))
+def z48 : Cubes := (q42xInput.drop 15)
+theorem z48Ok : Cover pMiddleTwo .post 61 z48 :=
+  (q42xDone.slice (offset:=15) (m:=61) (by decide +kernel)).apply (z36Ok.routeTo (v:=(q42xLeft.drop 15)) (code:=0x01b401b001ab016e0167016401620160015f014701f901420141012c012b012a01290128012701260125012401230122012101e901e80106010500f700f600f500f400f300f200f100f001dc0213021200db00ce00c300c200bf00be01d301d1020c009e009d009c021e021d0209020800750074006900640063) (by decide +kernel) (by decide +kernel)) (z36Ok.routeTo (v:=(q42xRight.drop 15)) (code:=0x01ba01b901ae0179020101ff01fe01fd01fc002b002a021f021a01f801f701f601f501f401f301f201f101f001ef01ee01ed002300220219021801e601e501e401e301e201e101e001df021701de01dd001900d401d901d801d701d60013021001d4020e020d00a1000b01cd0009000a020b020a020400030065) (by decide +kernel) (by decide +kernel))
+def z49 : Cubes := z37.append 37 z38
+theorem z49Ok : Cover pMiddleTwo .post 229 z49 :=
+  z37Ok.append z38Ok
+def z50 : Cubes := z39.append 14 z40
+theorem z50Ok : Cover pMiddleTwo .post 95 z50 :=
+  z39Ok.append z40Ok
+def z51 : Cubes := z41.append 192 z42
+theorem z51Ok : Cover pMiddleTwo .post 384 z51 :=
+  z41Ok.append z42Ok
+def z52 : Cubes := z43.append 121 z44
+theorem z52Ok : Cover pMiddleTwo .post 123 z52 :=
+  z43Ok.append z44Ok
+def z53 : Cubes := z45.append 3 z46
+theorem z53Ok : Cover pMiddleTwo .post 135 z53 :=
+  z45Ok.append z46Ok
+def z54 : Cubes := z47.append 79 z48
+theorem z54Ok : Cover pMiddleTwo .post 140 z54 :=
+  z47Ok.append z48Ok
+def z55 : Cubes := z49.append 229 z50
+theorem z55Ok : Cover pMiddleTwo .post 324 z55 :=
+  z49Ok.append z50Ok
+def z56 : Cubes := z51.append 384 z52
+theorem z56Ok : Cover pMiddleTwo .post 507 z56 :=
+  z51Ok.append z52Ok
+def z57 : Cubes := z53.append 135 z54
+theorem z57Ok : Cover pMiddleTwo .post 275 z57 :=
+  z53Ok.append z54Ok
+def z58 : Cubes := z55.append 324 z56
+theorem z58Ok : Cover pMiddleTwo .post 831 z58 :=
+  z55Ok.append z56Ok
+def z59 : Cubes := z58.append 831 z57
+theorem z59Ok : Cover pMiddleTwo .post 1106 z59 :=
+  z58Ok.append z57Ok
+def z60 : Cubes := (q3xInput.drop 14)
+theorem z60Ok : Cover pMiddleTwo .post 178 z60 :=
+  (q3xDone.slice (a:=14) (m:=178) (by decide +kernel)).cover
+def z61 : Cubes := q4xInput
+theorem z61Ok : Cover pMiddleTwo .post 192 z61 :=
+  q4xDone.cover
+def z62 : Cubes := (q5xInput.drop 0)
+theorem z62Ok : Cover pMiddleTwo .post 68 z62 :=
+  (q5xDone.slice (a:=0) (m:=68) (by decide +kernel)).cover
+def z63 : Cubes := (q22xInput.drop 121)
+theorem z63Ok : Cover pMiddleTwo .post 71 z63 :=
+  (q22xDone.slice (a:=121) (m:=71) (by decide +kernel)).cover
+def z64 : Cubes := q23xInput
+theorem z64Ok : Cover pMiddleTwo .post 192 z64 :=
+  q23xDone.cover
+def z65 : Cubes := q24xInput
+theorem z65Ok : Cover pMiddleTwo .post 192 z65 :=
+  q24xDone.cover
+def z66 : Cubes := (q25xInput.drop 0)
+theorem z66Ok : Cover pMiddleTwo .post 86 z66 :=
+  (q25xDone.slice (a:=0) (m:=86) (by decide +kernel)).cover
+def z67 : Cubes := (q28xInput.drop 3)
+theorem z67Ok : Cover pMiddleTwo .post 5 z67 :=
+  (q28xDone.slice (a:=3) (m:=5) (by decide +kernel)).cover
+def z68 : Cubes := (q29xInput.drop 6)
+theorem z68Ok : Cover pMiddleTwo .post 1 z68 :=
+  (q29xDone.slice (a:=6) (m:=1) (by decide +kernel)).cover
+def z69 : Cubes := (q34xInput.drop 202)
+theorem z69Ok : Cover pMiddleTwo .post 310 z69 :=
+  (q34xDone.slice (offset:=202) (m:=310) (by decide +kernel)).apply (z59Ok.routeTo (v:=(q34xLeft.drop 202)) (code:=0x02a5040402a302a10402029f029e029d0059005700540052004d004b0049029a0298029502930290028d028c028a0288039a02860283039703ff0280027d027a027703fc02740271044c026e026b044a0268026503f80262025f025c03f50259025603f202540251024f0045004300390036024b00350033038e02470245024302420240023f023d023c023a038d038b023802360234038a0388023302310230022e03ef03ed04440442022d022b022a022802270225022402220441043f0221021f021e021c043e043c021b021902180216043b0439021502130212021003ec03ea020f020d020c020a020903e903e70208020603e603e4020502030202020001ff01fd003201f9003101f7002e002c01f201f001ee01ec01ea037e01e801e6037c01e301e103e0043301df01dd01db01d9043101d701d5042f01d301d1042d01cf01cd03de01cb03dc01c9037b01c701c501c201bf033e00260022001f01ba01b701b401b101af01ad036f01ab01a8036d03d901a501a20426019f0424019c03d4019903d10196036b019303680190018b0189018701840341001b001901820180017d017c017a0179017701760174017301710170016e016d016b035d016a035b0359016901670166016403cb03570163016103ca03550160015e03c90353015d015b03520350015a0158034f015701560154015301510150014f014d014c014a00150147014501430141013f013e013c013a013901370136013401330131012f012d012b012901270011000f03c7000d000b03450121011e011c0119011601130110010d010a0107033d000404160105010301020101010000ff00fd00fc00fb00fa000000f6033f00f3) (by decide +kernel) (by decide +kernel)) (z59Ok.routeTo (v:=(q34xRight.drop 202)) (code:=0x02a6040502a402a2040302a0005c005b005a005800550053005d004c004a029b029902cd02940291028e02c4028b0289039b02870284039804000281027e027b027803fd0275027203fb026f026c03fa0269026603f902630260025d03f6025a025703f302550252004800460044003a0037024c024a00340249024802460244029602410292023e028f023b039c038c02390237023503990389028502320282022f044e03ee03fe0443027f022c027c02290279022602760223044d0440027302200270021d044b043d026d021a026a02170449043a026702140264021103f703eb0261020e025e020b025b03f403e80258020703f103e50253020402500201024e01fe004201fa004101f8002f002d01f301f101ef01ed01eb037f01e901e7037d01e401e203e1043401e001de01dc01da043201d801d6043001d401d2042e01d001ce03df01cc03dd01ca03db01c801c601c301c0002900270023002b01bb01b801b501b201e501ae037001ac01a9042803da01a601a3042701a00425019d03d5019a03d2019703cf019403690191018c018a01880185001e0362001a01bc01b9017e01b6017b01b3017801b00175036e017201aa016f01a7016c036c035c03d8035a01a4016801a1016503d70358019e016203d60356019b015f03d303540198015c03d0035101950159036a034e0192015503670152018f018d014e0186014b001601480146014401420140034a013d013b0349013803480135034701320130012e012c012a0128041b001003c80125000c01240122011f011d011a011701140111010e010b010800090005041701200104011b01180115011200fe010f010c010900f800f700f400f5) (by decide +kernel) (by decide +kernel))
+def z70 : Cubes := (q35xInput.drop 0)
+theorem z70Ok : Cover pMiddleTwo .post 166 z70 :=
+  (q35xDone.slice (offset:=0) (m:=166) (by decide +kernel)).apply (z59Ok.routeTo (v:=(q35xLeft.drop 0)) (code:=0x00ea00e800e700e500e400e200e100df00dd00dc00da00d800d700d500d400d200d100cf00cd00cb00c9033b033903370336033500c500c300c100bf00bd03c500ba03c400b700b500b300b100af00ad00ab0332032f032b032703240321031e031b031803150312031103c100a803be00a603bb00a2009e009b009600930090008d008900870085030d0083030b030a03080307030503030302030002ff02fd02fc02fa02f902f702f602f402f303b702f103b502f002ee02ed02eb03b403b202ea02e803b1045102e702e502e303af041402e102e002de044f041202dd02db02d9008202d70411040f008102d5008002d4040d007e02d3007c007a00780076007500730071006f006e006c006a006303a90060005e02d002ce02cb02c902c702c503a802c102bf03a603a402bd02bb02b902b7040c02b502b3040a02b102af040802ad02ab040602a902a7) (by decide +kernel) (by decide +kernel)) (z59Ok.routeTo (v:=(q35xRight.drop 0)) (code:=0x00eb00e900f200e600f100e300f000e000de00ef00db00d900ee00d600ed00d300ec00d000ce00cc00ca033c033a033800c800c700c600c400c200c000be00bc00bb00b900b800b600b400b200b000ae00ac03330330032c032803250322031f031c03190316031300aa03c200a903bf00a703bc00a3009f009c009700940091008e008a00880086030e0084030c03340309033103060304032e0301032d02fe032a02fb032902f8032602f5032302f2032003b6031d02ef031a02ec031703b3031402e903c303b0031002e602e403c0045002e2030f02df03bd041300a502dc02da00a402d803ba041000a102d600a0007f040e009d007d009a007b0095007700920074008f0070008c008b006b006402d20061005f02d102cf02cc02ca02c802c602c302c202c003a703a502be02bc02ba02b803a302b602b4040b02b202b0040902ae02ac040702aa02a8) (by decide +kernel) (by decide +kernel))
+def z71 : Cubes := (q39xInput.drop 104)
+theorem z71Ok : Cover pMiddleTwo .post 48 z71 :=
+  (q39xDone.slice (offset:=104) (m:=48) (by decide +kernel)).apply (z59Ok.routeTo (v:=(q39xLeft.drop 104)) (code:=0x03b8009803ad007903aa006203a10056004e039e039d039500470393003c003b024d0390044604450385038401fc01fb04360435037901c10028042c042b042a04290374037301be018e0423035f0420041f041e0419041803c6000604150343) (by decide +kernel) (by decide +kernel)) (z59Ok.routeTo (v:=(q39xRight.drop 104)) (code:=0x03b9009903ae03ac03ab006503a203a000510050004f03960394003f003e003d0392039104480447038703860383038204380437037a01c4002a03780377002500210020002403750366001c0363042204210018041a034d0012034000030002) (by decide +kernel) (by decide +kernel))
+def z72 : Cubes := (q42xInput.drop 76)
+theorem z72Ok : Cover pMiddleTwo .post 29 z72 :=
+  (q42xDone.slice (offset:=76) (m:=29) (by decide +kernel)).apply (z59Ok.routeTo (v:=(q42xLeft.drop 76)) (code:=0x006d00670066029c02970038038f03e301f601f501f4037101bd03cd0364036001830181017f034b0014001301490126012300080106000100f9) (by decide +kernel) (by decide +kernel)) (z59Ok.routeTo (v:=(q42xRight.drop 76)) (code:=0x007200690068039f0401004003f0003003e20381038003760372001d03ce0365036103cc035e0017041d041c034c0346000e000a034400070342) (by decide +kernel) (by decide +kernel))
+def z73 : Cubes := z60.append 178 z61
+theorem z73Ok : Cover pMiddleTwo .post 370 z73 :=
+  z60Ok.append z61Ok
+def z74 : Cubes := z62.append 68 z63
+theorem z74Ok : Cover pMiddleTwo .post 139 z74 :=
+  z62Ok.append z63Ok
+def z75 : Cubes := z64.append 192 z65
+theorem z75Ok : Cover pMiddleTwo .post 384 z75 :=
+  z64Ok.append z65Ok
+def z76 : Cubes := z66.append 86 z67
+theorem z76Ok : Cover pMiddleTwo .post 91 z76 :=
+  z66Ok.append z67Ok
+def z77 : Cubes := z68.append 1 z69
+theorem z77Ok : Cover pMiddleTwo .post 311 z77 :=
+  z68Ok.append z69Ok
+def z78 : Cubes := z70.append 166 z71
+theorem z78Ok : Cover pMiddleTwo .post 214 z78 :=
+  z70Ok.append z71Ok
+def z79 : Cubes := z73.append 370 z74
+theorem z79Ok : Cover pMiddleTwo .post 509 z79 :=
+  z73Ok.append z74Ok
+def z80 : Cubes := z75.append 384 z76
+theorem z80Ok : Cover pMiddleTwo .post 475 z80 :=
+  z75Ok.append z76Ok
+def z81 : Cubes := z77.append 311 z78
+theorem z81Ok : Cover pMiddleTwo .post 525 z81 :=
+  z77Ok.append z78Ok
+def z82 : Cubes := z79.append 509 z80
+theorem z82Ok : Cover pMiddleTwo .post 984 z82 :=
+  z79Ok.append z80Ok
+def z83 : Cubes := z81.append 525 z72
+theorem z83Ok : Cover pMiddleTwo .post 554 z83 :=
+  z81Ok.append z72Ok
+def z84 : Cubes := z82.append 984 z83
+theorem z84Ok : Cover pMiddleTwo .post 1538 z84 :=
+  z82Ok.append z83Ok
+def z85 : Cubes := (q5xInput.drop 68)
+theorem z85Ok : Cover pMiddleTwo .post 124 z85 :=
+  (q5xDone.slice (a:=68) (m:=124) (by decide +kernel)).cover
+def z86 : Cubes := q6xInput
+theorem z86Ok : Cover pMiddleTwo .post 192 z86 :=
+  q6xDone.cover
+def z87 : Cubes := (q7xInput.drop 0)
+theorem z87Ok : Cover pMiddleTwo .post 173 z87 :=
+  (q7xDone.slice (a:=0) (m:=173) (by decide +kernel)).cover
+def z88 : Cubes := (q25xInput.drop 86)
+theorem z88Ok : Cover pMiddleTwo .post 106 z88 :=
+  (q25xDone.slice (a:=86) (m:=106) (by decide +kernel)).cover
+def z89 : Cubes := (q26xInput.drop 0)
+theorem z89Ok : Cover pMiddleTwo .post 181 z89 :=
+  (q26xDone.slice (a:=0) (m:=181) (by decide +kernel)).cover
+def z90 : Cubes := (q28xInput.drop 8)
+theorem z90Ok : Cover pMiddleTwo .post 5 z90 :=
+  (q28xDone.slice (a:=8) (m:=5) (by decide +kernel)).cover
+def z91 : Cubes := (q29xInput.drop 7)
+theorem z91Ok : Cover pMiddleTwo .post 2 z91 :=
+  (q29xDone.slice (a:=7) (m:=2) (by decide +kernel)).cover
+def z92 : Cubes := (q31xInput.drop 0)
+theorem z92Ok : Cover pMiddleTwo .post 2 z92 :=
+  (q31xDone.slice (a:=0) (m:=2) (by decide +kernel)).cover
+def z93 : Cubes := (q35xInput.drop 166)
+theorem z93Ok : Cover pMiddleTwo .post 346 z93 :=
+  (q35xDone.slice (offset:=166) (m:=346) (by decide +kernel)).apply (z84Ok.routeTo (v:=(q35xLeft.drop 166)) (code:=0x012103cb012003c9011f011d011b011a011801160111010f010d010a010801070105010000fe00fa00f800e700e500e200e000dd03c703c503c303c203c003be03bc03ba03b703b300d903b200d600d200ce00cb00bf00bc00ba00b803b003ac03a903a403a1039e039b039603930390038d038a038900b300af00ac00a400a300a0009d009b0099057305710098056f009600940384038203800092037f037d037b0379037803760375037303720370036e036c036b036903680366036403620361035f035d03590357035403520351034f0091008f007e007c007a00760074007005df052a006e034c006c034a03480346034403420340033e033c033a03380336033403320330032e006900620060005d005a05db0501005600530051032b03280325032204fc031f031c04f80319031603130310030d030a03070304030002fc00490047004400420040003e003c05d705d504d7003805fb05d10037003504d102f902f704cf003202f502f402f202f102ef04c604c402ee02ec02eb02e902e802e602e502e302e202e002df02dd02dc02da02d602d402d102cf02ca02c802c5002b002a02c400270026002400220488002005cb05f8001e02c002be02bc047f02ba02b802b602b402b202af02ab02a802a502a3029f029c001a001805c605c300160015029902960293045a0290028d028a02870282027d027802750271026f026a0267026503d405bf000e05bc000d02630261025f025d025c025b0259025802560255025302520250024f024d0249024702440242023c023b023a023805b905ec02330231022f022d022b022902260222021f021d021b03f805b800090008021602130210020d02080203020001f801f505b5000401f201f001ee01ec01ea01e801e601e401e101df01da01d901d701d601d401d3000301cf01cd01ca01c701c501c301c101c001be01bb01b901b701b6) (by decide +kernel) (by decide +kernel)) (z84Ok.routeTo (v:=(q35xRight.drop 166)) (code:=0x016303cc016003ca015f011e015c015901560117014e0110010e0147010901440106013d00ff013700f9012e012b00e300e100de00dc03c603c400db03c103bf03bd03bb03b803b400da00d800d700d300cf00cc00c000bd00df00b903b103ad03aa03a503a2039f039c039703940391038e038b00b500b400b000ad00c300c200a100be009c009a00bb057200b7009700b6009503af03ae0381009303ab037e03a8037a03a7037703a3037403a00371039a036d0398036a0395036703920363038f038c035e038803580385035300ae035000ab0090009f007d007b007700750071052d052b006f034d006d034b03490347034503430341033f033d033b03390337033503330331032f006a00630061005e005b05dc0502005700540052032c03290326032304fd0320031d04f9031a031703140311030e030b030803050301004e006400480045005f005c0059003d05da05d60500005505fd05d200500036032a0327032402f600330321031e02f3031b02f004f704c5031802ed031502ea031202e7030f02e4030c02e1030902de030602db030302d502ff02d002fb02c902c6002c00460029002800430025002305fa002105cc05f9001f02c102bf02bd048002bb02b902b702b502b302b002ac02a902a602a402a0029d001b001905c705c400170460029a02970294045b0291028e028b02880283027e0279027602720270026b02680266001c05c5044005bd0014029802950292025e028f028c025a0289025702840254027f0251027a024e02730248026e0243023d02690264023905ba05ed023402320230022e022c022a022702230220021e021c03f903f7000a0219021702140211020e02090204020101f901f605b60005021501f1021201ed020f01e9020a01e5020501e001db01fc01d801fa01d501f701d101d001ce01cb01c801c601c401c203d901bf01bc01ba01b801bd) (by decide +kernel) (by decide +kernel))
+def z94 : Cubes := (q36xInput.drop 0)
+theorem z94Ok : Cover pMiddleTwo .post 62 z94 :=
+  (q36xDone.slice (offset:=0) (m:=62) (by decide +kernel)).apply (z84Ok.routeTo (v:=(q36xLeft.drop 0)) (code:=0x01b101ab01a901a801a601a501a301a1019f019e019c019a0199019801960194019301910190018e018c018a01880186018401820180017e017c017a01780176017401720170016e016c016a016801640161015d015a015701540151014f01480145013e01380132012f012c0129012703d2012503d0012403ce0122) (by decide +kernel) (by decide +kernel)) (z84Ok.routeTo (v:=(q36xRight.drop 0)) (code:=0x01b201ac01aa01b501a701b401a401a201a001b3019d019b01b001af0197019501ae019201ad018f018d018b01890187018501830181017f017d017b01790177017501730171016f016d016b016901650162015e015b015801550152015001490146013f013901330130012d012a01280126016703d1016603cf0123) (by decide +kernel) (by decide +kernel))
+def z95 : Cubes := (q39xInput.drop 152)
+theorem z95Ok : Cover pMiddleTwo .post 127 z95 :=
+  (q39xDone.slice (offset:=152) (m:=127) (by decide +kernel)).apply (z84Ok.routeTo (v:=(q39xLeft.drop 152)) (code:=0x01400102010100d400d000c4038600b100a503830360035a054e03550544053d053c052f052e00820081034e051b0515050f050b0506006604fe004f04ee04e804e204de02fe004b05fc04d6003404d304d004cc04cb04c804c704bf04be04b304b204a704a6049b049a02d802d702ce02cd002e02c7048602c204830481047c047b04770476047002b102ad02a702a1001d05f5045e045c04570456045302850280027b0274026c05f10262043c043b026004380437043204310430042f042a0429042704210240023e05ee040b0236040a040804050404040103f4021a05e9021803f103ef020b05e705e601f401f303e403e201e703df01e301d201c9) (by decide +kernel) (by decide +kernel)) (z84Ok.routeTo (v:=(q39xRight.drop 152)) (code:=0x01430104010300d500d1058c038700b2057405700365035c035b0356054b054305420530060100840083052c051d05180513050e0508050305fe005804f004eb04e604e1030204d8003b003a003903d604d204ce04cd04ca04c904c104c004b704b604ad04ac04a304a2049902d902d302d2048a048905f7048504840482047d047e047904780473046e02ae02aa0464029e05f6045f045d04580459045402860281027c0277044305f2000c043e05ef043d043a04390434043304360435042c042b042d0425040e023f040d05eb040c0235040904060407040305ea03f603f503f303f203f0020c03e7000603e603e501ef03e301eb03e103e003db01cc) (by decide +kernel) (by decide +kernel))
+def z96 : Cubes := (q42xInput.drop 105)
+theorem z96Ok : Cover pMiddleTwo .post 234 z96 :=
+  (q42xDone.slice (offset:=105) (m:=234) (by decide +kernel)).apply (z84Ok.routeTo (v:=(q42xLeft.drop 105)) (code:=0x014c014a0141013b01360134013103c801190115011401130112010c05ac010b05a905a605a500fd05a200f605a000f300f200f100f000ed00ec00e900e800e600e403b903b603b5059a05980596059405920590058e00c9058d00c700c500c1039d039905880585058405820580057e057c057a0579057700aa057500a800a600a2009e036f056905660565056205610560055f055a055905580557055405530550054f054a054905460545053f053e053a053905360535008e008d05320531008a0089008600850080007f0078007300720526052405220521051e051c0519051605120510050c050905070505006705040065032d04f504f404f104ef04ec04e904e504e304df04dc04db04da004c04d9004a003f02fa04d502f804b904b804b504b404af04ae04a904a804a104a0049d049c04960495049204910490048f048e048d0030002f048c048b002d02c304740471046d046b046904670466046502a20463046205c2029b0451044f044d044b0449044704460445026d00120442000f0441043f05f005bb04260422041e041d041a0419041604150412024c024b024a024602450241023703ff03fd022802250224022102070206020201ff01fd01fb05b7000703e801de01dd01dc03dc00010000) (by decide +kernel) (by decide +kernel)) (z84Ok.routeTo (v:=(q42xRight.drop 105)) (code:=0x0153014d014b0142013c013a013503cd05b4011c05b305b205b105b005af05ae05ad05ab05aa05a805a705a405a300fc00fb00f705a100f500f400ef00ee00eb00ea059f059e059d059c059b0599059705950593059100cd058f00ca00c800c603a6058b058a05890587058605830581057f057d057b05e4057805e3057600a900a703d7037c056e056d056c056b056a0568056705640563055e055d055c055b0556055505520551054d054c054805470541054005e2053b0538053705e105e005340533008c008b008800870079060005ff052905280527052505230520051f051a051705140511050d050a05de006b05dd006804ff04fb04fa04f604f304f204ed04ea04e704e404e004dd05d902fd05d8004d004105d405d304d404c304c204bd04bc04bb04ba04b104b004ab04aa04a504a4049f049e049804970494049305d005cf02cc02cb05ce05cd00310487047a04750472046f046c046a046805ca05c903d505c8046105c1045504520450044e044c044a044805c00444001303d30011001005be05f405f3042e0428042404230420041f041c041b041804170414041304110410040f000b0402040003fe03fc03fb03fa03ee03ed03ec03eb03ea01fe03e905e803d803de01e203dd05e503da0002) (by decide +kernel) (by decide +kernel))
+def z97 : Cubes := z85.append 124 z86
+theorem z97Ok : Cover pMiddleTwo .post 316 z97 :=
+  z85Ok.append z86Ok
+def z98 : Cubes := z87.append 173 z88
+theorem z98Ok : Cover pMiddleTwo .post 279 z98 :=
+  z87Ok.append z88Ok
+def z99 : Cubes := z89.append 181 z90
+theorem z99Ok : Cover pMiddleTwo .post 186 z99 :=
+  z89Ok.append z90Ok
+def z100 : Cubes := z91.append 2 z92
+theorem z100Ok : Cover pMiddleTwo .post 4 z100 :=
+  z91Ok.append z92Ok
+def z101 : Cubes := z93.append 346 z94
+theorem z101Ok : Cover pMiddleTwo .post 408 z101 :=
+  z93Ok.append z94Ok
+def z102 : Cubes := z95.append 127 z96
+theorem z102Ok : Cover pMiddleTwo .post 361 z102 :=
+  z95Ok.append z96Ok
+def z103 : Cubes := z97.append 316 z98
+theorem z103Ok : Cover pMiddleTwo .post 595 z103 :=
+  z97Ok.append z98Ok
+def z104 : Cubes := z99.append 186 z100
+theorem z104Ok : Cover pMiddleTwo .post 190 z104 :=
+  z99Ok.append z100Ok
+def z105 : Cubes := z101.append 408 z102
+theorem z105Ok : Cover pMiddleTwo .post 769 z105 :=
+  z101Ok.append z102Ok
+def z106 : Cubes := z103.append 595 z104
+theorem z106Ok : Cover pMiddleTwo .post 785 z106 :=
+  z103Ok.append z104Ok
+def z107 : Cubes := z106.append 785 z105
+theorem z107Ok : Cover pMiddleTwo .post 1554 z107 :=
+  z106Ok.append z105Ok
+def z108 : Cubes := (q7xInput.drop 173)
+theorem z108Ok : Cover pMiddleTwo .post 19 z108 :=
+  (q7xDone.slice (a:=173) (m:=19) (by decide +kernel)).cover
+def z109 : Cubes := q8xInput
+theorem z109Ok : Cover pMiddleTwo .post 192 z109 :=
+  q8xDone.cover
+def z110 : Cubes := q9xInput
+theorem z110Ok : Cover pMiddleTwo .post 192 z110 :=
+  q9xDone.cover
+def z111 : Cubes := (q10xInput.drop 0)
+theorem z111Ok : Cover pMiddleTwo .post 122 z111 :=
+  (q10xDone.slice (a:=0) (m:=122) (by decide +kernel)).cover
+def z112 : Cubes := (q26xInput.drop 181)
+theorem z112Ok : Cover pMiddleTwo .post 11 z112 :=
+  (q26xDone.slice (a:=181) (m:=11) (by decide +kernel)).cover
+def z113 : Cubes := (q27xInput.drop 0)
+theorem z113Ok : Cover pMiddleTwo .post 119 z113 :=
+  (q27xDone.slice (a:=0) (m:=119) (by decide +kernel)).cover
+def z114 : Cubes := (q28xInput.drop 13)
+theorem z114Ok : Cover pMiddleTwo .post 8 z114 :=
+  (q28xDone.slice (a:=13) (m:=8) (by decide +kernel)).cover
+def z115 : Cubes := (q29xInput.drop 9)
+theorem z115Ok : Cover pMiddleTwo .post 5 z115 :=
+  (q29xDone.slice (a:=9) (m:=5) (by decide +kernel)).cover
+def z116 : Cubes := (q31xInput.drop 2)
+theorem z116Ok : Cover pMiddleTwo .post 4 z116 :=
+  (q31xDone.slice (a:=2) (m:=4) (by decide +kernel)).cover
+def z117 : Cubes := q33xInput
+theorem z117Ok : Cover pMiddleTwo .post 3 z117 :=
+  q33xDone.cover
+def z118 : Cubes := (q36xInput.drop 62)
+theorem z118Ok : Cover pMiddleTwo .post 306 z118 :=
+  (q36xDone.slice (offset:=62) (m:=306) (by decide +kernel)).apply (z107Ok.routeTo (v:=(q36xLeft.drop 62)) (code:=0x01e501e301e101df01de01dc01db01d901d701d501d301d101cf01cc01ca01c701c301c001bd01ba01b801b601b401b301b101b001ae01ad01ab01aa01a801a701a501a3019f019d019b01950191018f018d018b0189018701840180016e016b016701640161015e015b0156014c014b014a0149014801470145014301420140013e013d013b0139013801360135013301320130012f012d012a012801240122011c0499011304940110010e010c010a0108010601040102010000fe00fc00fa00f800f600f200ef00e400e100de00db00d800d500d200cf00cc00ca00c700c4060d0475047400bf00be047300bd00b900b800b600b500b300b200b100af00ad00ac00ab00a900a800a700a500a402ff02fb02f902f805fb05f705f305f2009d05f10453009a00980096009400920090008d008b008802ec00830081007e007c00790075043d007102e205d605d405d2051f05d1042a006f006e006b05d0006700650063006204270060005e005d005c005a0059005702da02d805b605b20515051303fe0052005005a9004e004c02d10046004300410589050403c803c7003f003e0502056c04ed03970394003800360032002f002602bd055404d40368036702b90024002300220550054d001e001c02b602b404c4034e02a0034b029e029c001a0349029902960010000d000c000a028603320331027c027b027a02790278000904b20007026c0267025602540250024e024c024a02480003024402420240023e023b02370528022e022a0228022502210220021f021d021c021b021a021900020211020d0203020101ff01fd01fb01f901f701f501f301f001ee01ec01eb01e9030f) (by decide +kernel) (by decide +kernel)) (z107Ok.routeTo (v:=(q36xRight.drop 62)) (code:=0x01e601e801e701e001e401dd01e201da01d801d601d401d201d001cd01cb01c801c401c101be01bb01ce01b701b501c901b201c601af01c501ac01c201a901bf01a601bc01b9019e019c019601920190018e018c018a018801850181016f016c016801650162015f015c01570176017501740173017201710146014401700141013f016d013c013a016a013701690134016601310163012e01600129015a012301550115011401120111010f010d010b0109010701050103010100ff00fd00fb00f900f700f300f000e500e200df00dc00d900d600d300d000cd00cb00c800c504860484048200ea00e900e800e700ba00e600b700e300b400e000dd00b000ae00da00d700aa00d400d100a600ce00a300c902fa030505fc05f805f40455009e0454009c009b00990097009500930091008e008c008902ed00840082007f007d007a0076043e007202e305e705e505e3052205e204400087008600850068008000660064007b00610078005f00770074005b0070005802e102d905b705b30516051403ff0053005105aa004f004d02d20047004400420599050c03e403e3004b004a0503056d04ee039803950039003700330030002702be056104e0037e04df002d002c002b002a055e054e0025001d02bc02b5053e04c302a1034c029f029d001b04c2029a02970017000e0013000b02870340033f028d033e028c028b028a000f04b80008026d0268031f02550251024f024d024b02490004024502430241023f023c02380005022f022b022902260222023a0239021e023602350234023302180212020e02040202020001fe01fc01fa01f801f601f401f101ef01ed01f201ea0310) (by decide +kernel) (by decide +kernel))
+def z119 : Cubes := (q39xInput.drop 279)
+theorem z119Ok : Cover pMiddleTwo .post 183 z119 :=
+  (q39xDone.slice (offset:=279) (m:=183) (by decide +kernel)).apply (z107Ok.routeTo (v:=(q39xLeft.drop 279)) (code:=0x0153014e014d0126011f04a704a504a40116049d049b0496049500f404920490048d0488048303060480047e047b0610060e060b02fe0470046d046c0468046704630609060606050602060105fe05fd05f605f502f0044e044b05f005ee05ec05ea05e805e402e6043905e105df05dd05db05d905d705d3042b02dd041d041804170416041505cd05cc02d502d405c905c805c505c405c105c005bd05bc05b905b805b105b005ad05ac0055005403f503f205a703ef05a505a305a1059f059d059b059803e103d802cc059505930591058f058d058b0588004003b502ca02c502c405810580057d057c057905780575057405710570056b039a0396038f038d02c10568056605640562037f055f037a0377037302ba055b0559055705550369036104d2035d02b302b002af054b05480547054405430540053f034d02a20298053b053905370290028e04b90289053505330531027f027d052b0324032103200318023d02270223020f020a0206) (by decide +kernel) (by decide +kernel)) (z107Ok.routeTo (v:=(q39xRight.drop 279)) (code:=0x0154015004a8012b01210120011a04a6011704a1049c0498049700f504930491048e048b048503070481047f047c0611060f060c03010471046f046e046a04690464060a0608060706040603060005ff05fa05f9008a044f044c044905ef05ed05eb05e905e60073043a043705e005de05dc05da05d805d5042c0422042102dc02db041a041905cf05ce02d702d605cb05ca05c705c605c305c205bf05be05bb05ba05b505b405af05ae005603fd03f702d305a802d005a605a405a205a0059e059c059a004503da02cd0596059405920590058e058c058a03c903b9058402c702c605830582057f057e057b057a0577057605730572056f056e03990391056a02c2056905670565056303800560037c0378037502bb055c055a05580556036a0362001f02b802b702b202b1054c054a054905460545054205410350034f029b053c053a05380341028f033b033a0536053405320280027e052d052c0323032203190317031202240210020b0207) (by decide +kernel) (by decide +kernel))
+def z120 : Cubes := (q42xInput.drop 339)
+theorem z120Ok : Cover pMiddleTwo .post 173 z120 :=
+  (q42xDone.slice (offset:=339) (m:=173) (by decide +kernel)).apply (z107Ok.routeTo (v:=(q42xLeft.drop 339)) (code:=0x02ce03d603d403d203d003cf03ce03cd03cc03cb03ca03c603c403c303c0058605850501050003b803b702cb03b602c902c803b403b303b003af04fa04f903ac03ab03a803a703a603a503a403a303a203a103a0039f039e039d039c039b0034039204eb002e02c3038c038a04e802c0038704e6038603850384038303820381037d0028055d02bf0376037404db04d90370036f036e036d036c036b0553055203640020054f036004cf035f035e04cc04cb04c804c702ae02ad04c502ac02ab02aa02a902a802a702a602a502a402a30018053d001404c00348034704bd029504bb02940293029202910011033c033903380337028504b40284028302820281052f052e032f032e032d032c0274027302710270032a0329026e03280327026903260325026402630260025f025e025d025a0259025302520006031e02470246031b031a023202310230022d022c021602150213020902050000) (by decide +kernel) (by decide +kernel)) (z107Ok.routeTo (v:=(q42xRight.drop 339)) (code:=0x03dc03db03d703d503d303d105090508050705060505030c003d058703c503c203c1003b003a03be03bd03bf003c03bc03bb03ba04ff04fe04fd04fc04fb03b203b103ae03ad03aa03a904f804f704f604f504f404f304f204f104f004ef0035039303900031038e04ec04ea04e9038b038904e7038804e504e404e304e204e1030b0029037b037904de04dd04dc04da0372037104d804d704d604d50366030a05510021036504d3036304d104d004ce04cd04ca04c9035c035b04c6035a035903580357035603550354035303520351001900160015034a04c104bf04be034604bc03450344034303420012033d04ba04b704b6028804b50336033503340333030d0309053004b3033004b104b002770276027504af032b027204ae04ad026f04ac04ab026b026a0266026502620261025c025b025802570308052a04aa031d031c04a905290316031503140313031102170214020c02080001) (by decide +kernel) (by decide +kernel))
+def z121 : Cubes := (q43xInput.drop 0)
+theorem z121Ok : Cover pMiddleTwo .post 115 z121 :=
+  (q43xDone.slice (offset:=0) (m:=115) (by decide +kernel)).apply (z107Ok.routeTo (v:=(q43xLeft.drop 0)) (code:=0x01a201980197019401930183017e017c01790178017701590151014f0127011b01190118049f049e049a00ed00ec00eb0489048700c200c100c004780477047600bb0303030202f700a202f500a102f400a002f3009f045e045b045a045904580457045602f202f1045002eb02ea02e902e80446044404430442044102e7043b02e002df02de043404320430042f042e042d006a006904240423041f041e041c041b0410040f040c040b040904080407040604050404040304020401040003fc03fa03f803f603f303f103ed03eb03ea03e903e803e703e603e5004803df0597050a03d902cf) (by decide +kernel) (by decide +kernel)) (z107Ok.routeTo (v:=(q43xRight.drop 0)) (code:=0x01a401a101a0019a01990186017f0182017d017b017a015d01580152012c0125011e011d04a304a204a000f100ee048f048c048a00c600c3047d047a0479052700bc04720304030002fd02fc02f6046b04660465046204610460045f045d045c05260525008f0452045102ef02ee044d044a04480447044505240523043f043c02e502e40438043604350433043105210520006d006c04290428042604250420051e0414041304120411040e040d040a051d051c051b051a051905180517030e05ab03fb03f9051203f403f003ee03ec05110510050f050e050d004903e203e003dd050b03de) (by decide +kernel) (by decide +kernel))
+def z122 : Cubes := z108.append 19 z109
+theorem z122Ok : Cover pMiddleTwo .post 211 z122 :=
+  z108Ok.append z109Ok
+def z123 : Cubes := z110.append 192 z111
+theorem z123Ok : Cover pMiddleTwo .post 314 z123 :=
+  z110Ok.append z111Ok
+def z124 : Cubes := z112.append 11 z113
+theorem z124Ok : Cover pMiddleTwo .post 130 z124 :=
+  z112Ok.append z113Ok
+def z125 : Cubes := z114.append 8 z115
+theorem z125Ok : Cover pMiddleTwo .post 13 z125 :=
+  z114Ok.append z115Ok
+def z126 : Cubes := z116.append 4 z117
+theorem z126Ok : Cover pMiddleTwo .post 7 z126 :=
+  z116Ok.append z117Ok
+def z127 : Cubes := z118.append 306 z119
+theorem z127Ok : Cover pMiddleTwo .post 489 z127 :=
+  z118Ok.append z119Ok
+def z128 : Cubes := z120.append 173 z121
+theorem z128Ok : Cover pMiddleTwo .post 288 z128 :=
+  z120Ok.append z121Ok
+def z129 : Cubes := z122.append 211 z123
+theorem z129Ok : Cover pMiddleTwo .post 525 z129 :=
+  z122Ok.append z123Ok
+def z130 : Cubes := z124.append 130 z125
+theorem z130Ok : Cover pMiddleTwo .post 143 z130 :=
+  z124Ok.append z125Ok
+def z131 : Cubes := z126.append 7 z127
+theorem z131Ok : Cover pMiddleTwo .post 496 z131 :=
+  z126Ok.append z127Ok
+def z132 : Cubes := z129.append 525 z130
+theorem z132Ok : Cover pMiddleTwo .post 668 z132 :=
+  z129Ok.append z130Ok
+def z133 : Cubes := z131.append 496 z128
+theorem z133Ok : Cover pMiddleTwo .post 784 z133 :=
+  z131Ok.append z128Ok
+def z134 : Cubes := z132.append 668 z133
+theorem z134Ok : Cover pMiddleTwo .post 1452 z134 :=
+  z132Ok.append z133Ok
+def z135 : Cubes := (q10xInput.drop 122)
+theorem z135Ok : Cover pMiddleTwo .post 70 z135 :=
+  (q10xDone.slice (a:=122) (m:=70) (by decide +kernel)).cover
+def z136 : Cubes := q11xInput
+theorem z136Ok : Cover pMiddleTwo .post 192 z136 :=
+  q11xDone.cover
+def z137 : Cubes := (q12xInput.drop 0)
+theorem z137Ok : Cover pMiddleTwo .post 154 z137 :=
+  (q12xDone.slice (a:=0) (m:=154) (by decide +kernel)).cover
+def z138 : Cubes := (q27xInput.drop 119)
+theorem z138Ok : Cover pMiddleTwo .post 24 z138 :=
+  (q27xDone.slice (a:=119) (m:=24) (by decide +kernel)).cover
+def z139 : Cubes := (q28xInput.drop 21)
+theorem z139Ok : Cover pMiddleTwo .post 6 z139 :=
+  (q28xDone.slice (a:=21) (m:=6) (by decide +kernel)).cover
+def z140 : Cubes := (q29xInput.drop 14)
+theorem z140Ok : Cover pMiddleTwo .post 4 z140 :=
+  (q29xDone.slice (a:=14) (m:=4) (by decide +kernel)).cover
+def z141 : Cubes := (q31xInput.drop 6)
+theorem z141Ok : Cover pMiddleTwo .post 2 z141 :=
+  (q31xDone.slice (a:=6) (m:=2) (by decide +kernel)).cover
+def z142 : Cubes := (q36xInput.drop 368)
+theorem z142Ok : Cover pMiddleTwo .post 144 z142 :=
+  (q36xDone.slice (offset:=368) (m:=144) (by decide +kernel)).apply (z134Ok.routeTo (v:=(q36xLeft.drop 368)) (code:=0x0510050e0413050c0411050a040f0031040504f7002e04f304f204f1040003ff04ee04ed03fe04ec03fd04eb03fc04e9029804e8002a04e204e004de04db03f304d704d503f104d303ef04d103ed028e04ce02dd04bf04bd03e404bb04ba03e304b903e203e103e00025002304ad04aa04a704a504a303de04a103dc049f049d0290028f04940493049202bf02be03d902bd03d802bc02b9028300190017049002b3027802b2048e0272048d0270026e02680267001600150012025f02a80011025e02a7025b02a6025a025802560252048c000f024d000e024a0248024602440241023e023b023902380237000d022f022e022d022b0229022802240222021e021c021b000c02170216021502120210020e020d000a0008000500040002029d) (by decide +kernel) (by decide +kernel)) (z134Ok.routeTo (v:=(q36xRight.drop 368)) (code:=0x0511050f0414050d0412050b041000370508003002fb0503050204ff040a040904fc04fb040804fa040704f9040604ea002c02f0002b04e304e104df03f503f404d804d603f204d403f004d203ee002d04cf02e204ca04c803eb04c604c503ea04c403e903e803e702d4002404ae04ab04a804a604a403df04a203dd04a0049e049c002104990498049702c602c503db02c403da02c302c20287001a00180491048f027903d703d6027303d50271026f02690282001c0266001402ad02ac001302ab02aa026302a902620261026002a00010024f024e024c024b0249024702450242023f023c023a02510250023602350234023302320231023002250223021f021d02270226021a0219021802130211020f0214000b0009000700060003029e) (by decide +kernel) (by decide +kernel))
+def z143 : Cubes := (q37xInput.drop 0)
+theorem z143Ok : Cover pMiddleTwo .post 266 z143 :=
+  (q37xDone.slice (offset:=0) (m:=266) (by decide +kernel)).apply (z134Ok.routeTo (v:=(q37xLeft.drop 0)) (code:=0x020b020902070202020001ff01fe01fd01fb01f901f701f501f301f101ef01e501e301e201e101e001df01de01dd01dc01da01d801d601d501d301cf01cb01c901c701c501c301c101bf01bd01bb01b801a901a501a201a0019e019b0199019801970196019503d4019301920191018f018e018c018a0189018701860184018301810180017e017c017b017901750171016f016d03d1016b03cf03cd016903cc016601640161015e015c015a0158015601540151014d01450142013e013b013801350132012f012c012801250123012203c5011f03c403c303c203c103bf03be011a011901170115011401130111010f010e010c010b01090108010601050103010100ff00fe00fc00fa00f500f300ef03bc03ba03b803b603b405ab03b105a905a700e200de00dc00da00d800d600d400d200cd00c400c100be00bc00b900b500b100ab03a105a0048b059f059e048a048900a400a300a0009e009b00990098009600920090008b048804860484059a059804820597047f007c007a0076006d0069047604750474058e058d0473058c0472006605890470046a04680466057e057c0464057a046200520050033d004b04540453045205650564045105630450029500440561044704430441043f043d0551054f043b054d0439043700420041003f054b030c003905360426042504240423053105300422052f0421052e042000360299003405270033051c051a041904170415) (by decide +kernel) (by decide +kernel)) (z134Ok.routeTo (v:=(q37xRight.drop 0)) (code:=0x020c020a02080206020502040203020101fc01fa01f801f601f401f201f001e601ee01ed01ec01eb01ea01e901e801e701db01d901d701e401d401d001cc01ca01c801c601c401c201c001be01bc01b901aa01a601a301ba019f01b601b401b301b201b101b001af01ae01ad01ac019001ab018d018b01a8018801a7018501a4018201a1017f017d019d017a017601720170016e03d2016c03d003ce016a0168016701650162015f015d015b0159015701550152014e01460143013f013c0139013601330130012d0129014f0124014b0149014803cb03ca03c903c803c703c601470144011801160141014001120110013d010d013a010a013701070134010401310100012e012b00fb012700f400f000ec03bb03b903b703b503b303b205aa05a800e300df00dd00db00d900d700d500d300ce00c500c200bf00bd00ba00b600b200ac03a905a605a505a405a305a205a100c600c300c0009f00bb009a00b8009700b4009100b0059d04870485059b0599048304810480007d007b0077006e006a047d047c047b05940593047a05920479007303510471046b04690467057f057d0465057b046300530051033e004c045d045c045b0570056f045a056e04590045032705620448044404420440043e05520550043c054e043a04380047004600400310054c003d04320430042f042e042d05420541042c0540042b053f042a003c003a0035053b0526051d051b041a04180416) (by decide +kernel) (by decide +kernel))
+def z144 : Cubes := (q39xInput.drop 462)
+theorem z144Ok : Cover pMiddleTwo .post 50 z144 :=
+  (q39xDone.slice (offset:=462) (m:=50) (by decide +kernel)).apply (z134Ok.routeTo (v:=(q39xLeft.drop 462)) (code:=0x05210520051f051e0517051605130512040d05050504050004fd040404f504f404ef02ee04e504e404da04d904cd04cb04c704c004bc02da02d704b304b204a902d002ce02cb049a02c10495028602ba02b6027e0275027402b0026c02590243029c02a3) (by decide +kernel) (by decide +kernel)) (z134Ok.routeTo (v:=(q39xRight.drop 462)) (code:=0x05230522052505240519051805150514050905060507050104fe04f802fa04f604f0002904e602ef04dd04dc02e304cc04c904c104be02db02d904b504b404ac02d102cf02cd049b0297049602c002bb02b802810277027602b1026d02a502a400010000) (by decide +kernel) (by decide +kernel))
+def z145 : Cubes := (q40xInput.drop 0)
+theorem z145Ok : Cover pMiddleTwo .post 126 z145 :=
+  (q40xDone.slice (offset:=0) (m:=126) (by decide +kernel)).apply (z134Ok.routeTo (v:=(q40xLeft.drop 0)) (code:=0x01260120011e011c00f200f100e900e803af03ad00d000ca00c803ab03aa03a700ae03a600a703a403a2039f039c039b0399008f008e008803970083039403930392038e038d038c038b038803870384059c0382037f037d037a037703760373047e037105950370036d03690368036604770591058f0363035f005d005c00590058035a03590354058a0352034e034d034a0588046d046c0585058405810580034803440340033c057804600575045e0573057103380335056d0457056a045505680566032e032b032303220321031d031c055e055d044a0449055805570554055303160549054705450543053c0538053705340532003805290528) (by decide +kernel) (by decide +kernel)) (z134Ok.routeTo (v:=(q40xRight.drop 0)) (code:=0x012a012103c003bd00f900f800eb00ea03b003ae00d100cc00c903ac00c703a800af00aa00a803a503a303a0039e039d039a00940093008903980085008403960395008203910390038f038a038903860385038303810078037b037803790375037403720596006b036e036a036b03670478036505900364036200610060005f005e035c035b0357035603550350034f034c034b046f046e0587058605830582034903470341033f057905770576045f05740572004d03370332056c056b045605690567032f032d032603250324031e00430560055f055c055b055a0559055605550317054a054805460544053d0539053a053505330304052a0303) (by decide +kernel) (by decide +kernel))
+def z146 : Cubes := (q43xInput.drop 115)
+theorem z146Ok : Cover pMiddleTwo .post 140 z146 :=
+  (q43xDone.slice (offset:=115) (m:=140) (by decide +kernel)).apply (z134Ok.routeTo (v:=(q43xLeft.drop 115)) (code:=0x01ce01cd01b5019a03d30174017301600150014a011b00fd00ee00ed00e500e400e000cb00b300a900a5009d009c008a00870086037e0080007e007500740070006f0068036c035e0067058b035d00630062005700560353034303420054004e033a03390336033303310330032a03280048031b031a03190318044604450313043503120311030e030d0431003b0429030a0427030703060305052c052b041c041b030002ff02fd003202fc040b002f02f9040102f602f402f202f102ed02ec02eb03f703f602e802e602e4029f002802e104c302df02de03e602dc02d5028d0026028c04b102d204b004af02c9028b028a02890288001f001d02850284027f001b027c027a026b026a0264025c02540253023d022a0220) (by decide +kernel) (by decide +kernel)) (z134Ok.routeTo (v:=(q43xRight.drop 115)) (code:=0x01d201d101b7019c01940178017701630153014c011d010200f700f600e700e600e100cf00b700ad00a600a200a10095008d008c03800081007f0079037c00720071006c036f03610360029b029600650064005b005a0358034603450055004f033b0461004a004903340458032c044f03290320031f044e044d044c044b031503140436003e030f043404330294053e030b042803090308041f052d029a041e041d03020301040e02fe0293040c02920403040202f802f702f502f304e703fb03fa03f903f802ea02e902e702e504d003ec0291002702e004c203e502d802d602a2002204b804b702d304b602cc02ca02a102c802c70020001e02b702b5028002b4027d027b02af02ae0265025d025702550240022c0221) (by decide +kernel) (by decide +kernel))
+def z147 : Cubes := z135.append 70 z136
+theorem z147Ok : Cover pMiddleTwo .post 262 z147 :=
+  z135Ok.append z136Ok
+def z148 : Cubes := z137.append 154 z138
+theorem z148Ok : Cover pMiddleTwo .post 178 z148 :=
+  z137Ok.append z138Ok
+def z149 : Cubes := z139.append 6 z140
+theorem z149Ok : Cover pMiddleTwo .post 10 z149 :=
+  z139Ok.append z140Ok
+def z150 : Cubes := z141.append 2 z142
+theorem z150Ok : Cover pMiddleTwo .post 146 z150 :=
+  z141Ok.append z142Ok
+def z151 : Cubes := z143.append 266 z144
+theorem z151Ok : Cover pMiddleTwo .post 316 z151 :=
+  z143Ok.append z144Ok
+def z152 : Cubes := z145.append 126 z146
+theorem z152Ok : Cover pMiddleTwo .post 266 z152 :=
+  z145Ok.append z146Ok
+def z153 : Cubes := z147.append 262 z148
+theorem z153Ok : Cover pMiddleTwo .post 440 z153 :=
+  z147Ok.append z148Ok
+def z154 : Cubes := z149.append 10 z150
+theorem z154Ok : Cover pMiddleTwo .post 156 z154 :=
+  z149Ok.append z150Ok
+def z155 : Cubes := z151.append 316 z152
+theorem z155Ok : Cover pMiddleTwo .post 582 z155 :=
+  z151Ok.append z152Ok
+def z156 : Cubes := z153.append 440 z154
+theorem z156Ok : Cover pMiddleTwo .post 596 z156 :=
+  z153Ok.append z154Ok
+def z157 : Cubes := z156.append 596 z155
+theorem z157Ok : Cover pMiddleTwo .post 1178 z157 :=
+  z156Ok.append z155Ok
+def z158 : Cubes := (q12xInput.drop 154)
+theorem z158Ok : Cover pMiddleTwo .post 38 z158 :=
+  (q12xDone.slice (a:=154) (m:=38) (by decide +kernel)).cover
+def z159 : Cubes := q13xInput
+theorem z159Ok : Cover pMiddleTwo .post 192 z159 :=
+  q13xDone.cover
+def z160 : Cubes := (q14xInput.drop 0)
+theorem z160Ok : Cover pMiddleTwo .post 16 z160 :=
+  (q14xDone.slice (a:=0) (m:=16) (by decide +kernel)).cover
+def z161 : Cubes := (q28xInput.drop 27)
+theorem z161Ok : Cover pMiddleTwo .post 7 z161 :=
+  (q28xDone.slice (a:=27) (m:=7) (by decide +kernel)).cover
+def z162 : Cubes := (q29xInput.drop 18)
+theorem z162Ok : Cover pMiddleTwo .post 6 z162 :=
+  (q29xDone.slice (a:=18) (m:=6) (by decide +kernel)).cover
+def z163 : Cubes := (q37xInput.drop 266)
+theorem z163Ok : Cover pMiddleTwo .post 246 z163 :=
+  (q37xDone.slice (offset:=266) (m:=246) (by decide +kernel)).apply (z157Ok.routeTo (v:=(q37xLeft.drop 266)) (code:=0x017a0176016e016c0168016701650164016301620159015801560155015301520150014f014d014b0149014601430141013d013b0139013701350129012601230120011f011e011d011b011a01180117010f010d010b010a010801060105010300ff00fb00f900f700f500f300f1035500ef00ec00ea00e900e800e300e000de00db00cf00cb00c800c600c400c200c000bf00be00bd00bc00bb034e00b100b000ae00aa00a800a700a4009e009a0098009600940345034403410498008f007603350334033303310496006f006b03240321031d031b03180493005b030102fd02fb02f9040d02f7040c004d048e0408048c040602cc0048004502c303fd03fc03fb03fa03f903f801c1048303f103ed03eb03e903e703e50040003c00380037003603d903d703d603d503d403d3003303c203c003be046b00320031028603b304670466046503b003ae03ad03ac01bb03a703a5045f045d03a1039f039d0458002e0453045204510396039503940393002a00280390038c0449038a038804460445044203820381038004410440037f043b037c04390437037a0430042f042d0376042c037500250371036f0421036a041d0369041902060202036401fb01c001b100220413002001e0001c01bf001701d30015001301a301cb0010000f000d000b01a000070004000301be) (by decide +kernel) (by decide +kernel)) (z157Ok.routeTo (v:=(q37xRight.drop 266)) (code:=0x01880177016f016d017501740173017201710170015a016b0157016a0154016901510166014e014c014a014701440142015b013c013a01380136012a01270124012101340133013201310130012f012e012c0128010c01250109010701220104010000fc00fa00f800f600f400f2035600f0011601130112011100e400e100df00dc00d000cc00c900dd00c500d900d700d600d500d400d300d2034f00b200cd00af00ca00a900c700a5009f009b009900970095034600930342049900b30084008203380337033604970070006c03250322031e031c031904940071049203080306030404910303049002e902db0409048d0407004f004e00470489040304020401040003ff03fe0042048403f203ee03ec03ea03e803e60043003d0039003b003a03e103df03de03dd03dc03db003503c303c103bf029400340289028803bb0287046a046903b803b603b503b4002f03a803a60460045e03a203a0039e046100300457026c04560455039a03990398025d00290391038d044a038b0389044d03920444038703860385044303840383037e037d043a0438037b0432022b03790378043103770428037203700429036c0420041f041a041804170365020701f8002400230414002101ec001f001b001801d7001601a501a401ce00120011000e000c01c80008000500060002) (by decide +kernel) (by decide +kernel))
+def z164 : Cubes := (q38xInput.drop 0)
+theorem z164Ok : Cover pMiddleTwo .post 14 z164 :=
+  (q38xDone.slice (offset:=0) (m:=14) (by decide +kernel)).apply (z157Ok.routeTo (v:=(q38xLeft.drop 0)) (code:=0x019d019c01960195019401930192018f018e0186018401820180017b) (by decide +kernel) (by decide +kernel)) (z157Ok.routeTo (v:=(q38xRight.drop 0)) (code:=0x019f019e0197019b019a019901980191019001870185018301810189) (by decide +kernel) (by decide +kernel))
+def z165 : Cubes := (q40xInput.drop 126)
+theorem z165Ok : Cover pMiddleTwo .post 152 z165 :=
+  (q40xDone.slice (offset:=126) (m:=152) (by decide +kernel)).apply (z157Ok.routeTo (v:=(q40xLeft.drop 126)) (code:=0x017801600140013e03570114035100eb00e600b9034c00b7034a034800a6009c0340033d033c033a008a008600850081007d007a0078007700740330032d032c0495006a0065006400610060005f005e0320031f0317031403130310005c005900580055030a03090305005002ff02fa02f602f202ed004902d502d1048a02ca02c702c102be02b402ac02ab047e003e029f029d04750292046c046203a90279027702740459026e01b7026802660263044e025a0257025502520447002701c3024b024702450242043e043c0237023502320435043301b601c2022a02280225042a04250424021c0219042201b30210020d041b0203020001fd041501f901f501f401f201ef041101ea01e801e701e401e101de01dc01ae01d801ab01d401d101cf01cc01c901a101c601c4035f035e) (by decide +kernel) (by decide +kernel)) (z157Ok.routeTo (v:=(q40xRight.drop 126)) (code:=0x01790161035b013f035801150352035000e700ba034d00b8034b034900ad00a00343033f033e033b008d008900870083007f007c007b007900750332032f032e032a006d006900680067006600630062005d0323031a031603150311030c005a030b00570056005403070052005102fc02f802f4048f004a02d602d3048b004602c9004402c0048502b002af047f003f02a1047904760293046d0463027c027a02780275045a026f002d026902670264044f025c0258025602530448024c002601b9024802460243043f043d02380236023304360434022c01b5042e02290226042b04270426021d021a042301b40211020e041c0204020101ff041601fa01f601f701f301f1041201eb01b001e901e6041001df01dd01af040f01ac040e01d201d001cd01ca01a201c701c500010000) (by decide +kernel) (by decide +kernel))
+def z166 : Cubes := (q43xInput.drop 255)
+theorem z166Ok : Cover pMiddleTwo .post 177 z166 :=
+  (q43xDone.slice (offset:=255) (m:=177) (by decide +kernel)).apply (z157Ok.routeTo (v:=(q43xLeft.drop 255)) (code:=0x018c018a017e017c015e015c035d035c012b035a0359010e00fe00fd035300ed00e200d800ce00c1034700b400a300a2009d03390090008b0088007e0328032700720326030e030d030002fe02f002ef02ee040a02e602e502e402e102e002dd02dc02da02d902d802d702cf02ce02cd040402c502c4048802bd02bc048602b802b702b503f603f502b3004102aa04820481048003f003ef02a602a502a302a203e3047c047b03e00478047703d8029902980296029503d103ce03cd0470046f046e03c803c703c603c503c4028e028d028b028a03bc046803b7046403af02820281027f027e03aa027b045c045b027202710270026d0454002b026a04500261025f025e0259038f038e0250024e024d02490240023e023d023a02390230022e022d0223022102200373021e021702150214036d036b041e020b02090208036701b2020501fc036201ee01ed01e301e2001d01ad01d9001901aa01a9001401a60009) (by decide +kernel) (by decide +kernel)) (z157Ok.routeTo (v:=(q43xRight.drop 255)) (code:=0x018d018b017f017d015f015d01480145012d011c0119011001020101035400ee00e500da00d100c300b600b500ac00ab00a100920091008e008c0080032b03290073006e0312030f0302005302f502f302f1040b02ea02ec02eb004c004b02e802e702e302e202df02de02d402d202d0040502cb02c802c602c202bf048702bb02ba02b902b603f701bd01bc02b202b102ae02ad03f403f302a902a802a702a403e4047d02a003e2047a029e03da029c029b029a029703d2047204710474047303d003cf03cc03cb03ca03c902910290028f028c03bd03ba03b903b203b1028502840283028003ab027d03a403a302760273039c002c039b01ba026b0397026502620260025b044c044b02540251024f024a02440241023f023c023b02340231022f0227022402220374021f021b02180216036e02130212020f020c020a036801b8036601fe036301f0036101e50360001e01db01da001a01d601d501a801a7000a) (by decide +kernel) (by decide +kernel))
+def z167 : Cubes := z158.append 38 z159
+theorem z167Ok : Cover pMiddleTwo .post 230 z167 :=
+  z158Ok.append z159Ok
+def z168 : Cubes := z160.append 16 z161
+theorem z168Ok : Cover pMiddleTwo .post 23 z168 :=
+  z160Ok.append z161Ok
+def z169 : Cubes := z162.append 6 z163
+theorem z169Ok : Cover pMiddleTwo .post 252 z169 :=
+  z162Ok.append z163Ok
+def z170 : Cubes := z164.append 14 z165
+theorem z170Ok : Cover pMiddleTwo .post 166 z170 :=
+  z164Ok.append z165Ok
+def z171 : Cubes := z167.append 230 z168
+theorem z171Ok : Cover pMiddleTwo .post 253 z171 :=
+  z167Ok.append z168Ok
+def z172 : Cubes := z169.append 252 z170
+theorem z172Ok : Cover pMiddleTwo .post 418 z172 :=
+  z169Ok.append z170Ok
+def z173 : Cubes := z171.append 253 z172
+theorem z173Ok : Cover pMiddleTwo .post 671 z173 :=
+  z171Ok.append z172Ok
+def z174 : Cubes := z173.append 671 z166
+theorem z174Ok : Cover pMiddleTwo .post 848 z174 :=
+  z173Ok.append z166Ok
+def z175 : Cubes := (q14xInput.drop 16)
+theorem z175Ok : Cover pMiddleTwo .post 117 z175 :=
+  (q14xDone.slice (a:=16) (m:=117) (by decide +kernel)).cover
+def z176 : Cubes := (q27xInput.drop 143)
+theorem z176Ok : Cover pMiddleTwo .post 1 z176 :=
+  (q27xDone.slice (a:=143) (m:=1) (by decide +kernel)).cover
+def z177 : Cubes := (q28xInput.drop 34)
+theorem z177Ok : Cover pMiddleTwo .post 6 z177 :=
+  (q28xDone.slice (a:=34) (m:=6) (by decide +kernel)).cover
+def z178 : Cubes := (q29xInput.drop 24)
+theorem z178Ok : Cover pMiddleTwo .post 6 z178 :=
+  (q29xDone.slice (a:=24) (m:=6) (by decide +kernel)).cover
+def z179 : Cubes := (q38xInput.drop 14)
+theorem z179Ok : Cover pMiddleTwo .post 151 z179 :=
+  (q38xDone.slice (offset:=14) (m:=151) (by decide +kernel)).apply (z174Ok.routeTo (v:=(q38xLeft.drop 14)) (code:=0x00e200dd00dc00d800d700d000c900bd00bb00b500b300b100af00ad020400a900a700a00098009600950094009300920090008b0089008700830080007e007c007a0078007500740073034d0072034c006f00640060005e0054005201ea005001e8004e01e601e201e1029c029b004700420041004001db01da01d901d8003a0039003701ce01cc0342003001b701b601b3002d01aa01a801a6033803360335002a00270024002103320285001f001e027b0270001c02690325031b02600015025d025c03110013030a025903080306030402ff02580011016a025502fb02fa02f9000f02f202f002ee02ec02ea02e5025202e202e102d902d6024c014802d302d102cd02cb023400f70100022c02b702b6022902af02ad02ac022102160007021000050002020d029f01050207) (by decide +kernel) (by decide +kernel)) (z174Ok.routeTo (v:=(q38xRight.drop 14)) (code:=0x00e300e100e000db00da00d900cd00c100c000bc00b400b200b000ae00b800b700b600a10099009f009e009d009c009b009a0097008a008800840081007f007d007b00790076008e008d034f008c034e00a2006b006800660063005301eb005101e9004f01e7005a0059034b034a005800460044034701de004301dd01dc003b003f003801cf01cd0343003201bb01ba01b8002e002c01a901a70339033b033a002f0028002500220334033300230020027c032f0029026d0263031c02640016025f025e03140014030b025a030903070305030c025b0017016b025602fe02fd02fc016102f302f102ef02ed02eb02f4025402e402e302da02dc0251000e02d502d4024502cc0239000b012b022d02bc02bb022e02b402b102b00225021b0008021200060003020e020b01060208) (by decide +kernel) (by decide +kernel))
+def z180 : Cubes := (q40xInput.drop 278)
+theorem z180Ok : Cover pMiddleTwo .post 119 z180 :=
+  (q40xDone.slice (offset:=278) (m:=119) (by decide +kernel)).apply (z174Ok.routeTo (v:=(q40xLeft.drop 278)) (code:=0x00f400f200f000ee00ec00ea00e800e600e400de00d500c200ab00a4008f01fe01fc01fa01f8029e006a01f70067006201f5005f01f3005c01f101ef01ed01ec004c01e40349003d01d601d5034601c801c501c401c1029601b201ae002b0330032c001d026f032a0328032603220321031e031d03190317017d001803150312030f030d0173030203000012025702f702f502e802e6015c015602df02dd02db014e02d7024b024a014502cf024602c902410138023f013302c5023a02c3012e02c00235023202bd02b8022802b2011c022002aa02a8021502a502a2020f02a0010d020c010a020a0209010300fd) (by decide +kernel) (by decide +kernel)) (z174Ok.routeTo (v:=(q40xRight.drop 278)) (code:=0x00f500f300f100ef00ed00eb00e900e700e500df00d600c300ac0200009101ff007701fb01f9006e006c006d006901f60065006101f4005d01f201f000560055004d01e501e3003e003c01d701d401cb01c701c601c3003401b401b0019a0331032d018b001b032b03290327032403230320031f031a0318017e0019031603130310030e017403030301016c001002f802f602e902e7015d015702e002de0102014f02d80149000c02d202d002ce02ca02c801390240013502c602c40101013002c102bf023302be02b9012202b302ae011a02ab02a9011402a602a3011002a1010e010c010b0107010400ff00fe) (by decide +kernel) (by decide +kernel))
+def z181 : Cubes := (q43xInput.drop 432)
+theorem z181Ok : Cover pMiddleTwo .post 80 z181 :=
+  (q43xDone.slice (offset:=432) (m:=80) (by decide +kernel)).apply (z174Ok.routeTo (v:=(q43xLeft.drop 432)) (code:=0x018a0267018701850184026501830180017f0261017b0178017601750170016e016d0168016501630162015f015e000d01590158015301520250014d014b014a024d01470144014201410247013f013c013b013a0242013602c701320131023b02c2012d012c0236023101270126022f01250123022a0120011f0226011d011b02220118021e0116021c000a0009021902170113021302a40111010f01080000) (by decide +kernel) (by decide +kernel)) (z174Ok.routeTo (v:=(q43xRight.drop 432)) (code:=0x001a0268018901880186026600fb018201810262017c017a0179017701720171016f01690167016601640253016000fa015b015a0155015401510150014c024f024e00f901460143024902480140013e013d02440243023e01370134023d023c00f8012f02380237012a01290128023002ba0124022b02b501210227011e0224022301190117021f021d00f60115021a021802a7021401120211000401090001) (by decide +kernel) (by decide +kernel))
+def z182 : Cubes := (q44xInput.drop 0)
+theorem z182Ok : Cover pMiddleTwo .post 74 z182 :=
+  (q44xDone.slice (offset:=0) (m:=74) (by decide +kernel)).apply (z174Ok.routeTo (v:=(q44xLeft.drop 0)) (code:=0x00d300d100ce00cb0206020500c600c400be00b902030202020100a3008201fd0070029d01ee034801e0004801df0345029a029901ca01c903410298029701bd01bc0035033f033e033d033c01ad01ab0294029202910337028f01a1019f019e019c019b028c028b00260288028702830282019701950194027f027e01920278027702760275018f018d018c02720271026b026a) (by decide +kernel) (by decide +kernel)) (z174Ok.routeTo (v:=(q44xRight.drop 0)) (code:=0x00d400d200cf00cc00ca00c800c700c500bf00ba00aa00a800a600a5008600850071005b0057004b004a0049004501d301d201d101d0034401c201c0034001bf01be0036003301b9003101b501b101af01ac0295029301a5029001a401a301a201a0019d028e028d00fc028a028902860284019901980196028102800193027d032e027a027901910190018e02740273026e026c) (by decide +kernel) (by decide +kernel))
+def z183 : Cubes := z175.append 117 z176
+theorem z183Ok : Cover pMiddleTwo .post 118 z183 :=
+  z175Ok.append z176Ok
+def z184 : Cubes := z177.append 6 z178
+theorem z184Ok : Cover pMiddleTwo .post 12 z184 :=
+  z177Ok.append z178Ok
+def z185 : Cubes := z179.append 151 z180
+theorem z185Ok : Cover pMiddleTwo .post 270 z185 :=
+  z179Ok.append z180Ok
+def z186 : Cubes := z181.append 80 z182
+theorem z186Ok : Cover pMiddleTwo .post 154 z186 :=
+  z181Ok.append z182Ok
+def z187 : Cubes := z183.append 118 z184
+theorem z187Ok : Cover pMiddleTwo .post 130 z187 :=
+  z183Ok.append z184Ok
+def z188 : Cubes := z185.append 270 z186
+theorem z188Ok : Cover pMiddleTwo .post 424 z188 :=
+  z185Ok.append z186Ok
+def z189 : Cubes := z187.append 130 z188
+theorem z189Ok : Cover pMiddleTwo .post 554 z189 :=
+  z187Ok.append z188Ok
+def z190 : Cubes := (q14xInput.drop 133)
+theorem z190Ok : Cover pMiddleTwo .post 59 z190 :=
+  (q14xDone.slice (a:=133) (m:=59) (by decide +kernel)).cover
+def z191 : Cubes := (q15xInput.drop 0)
+theorem z191Ok : Cover pMiddleTwo .post 16 z191 :=
+  (q15xDone.slice (a:=0) (m:=16) (by decide +kernel)).cover
+def z192 : Cubes := (q28xInput.drop 40)
+theorem z192Ok : Cover pMiddleTwo .post 6 z192 :=
+  (q28xDone.slice (a:=40) (m:=6) (by decide +kernel)).cover
+def z193 : Cubes := (q29xInput.drop 30)
+theorem z193Ok : Cover pMiddleTwo .post 6 z193 :=
+  (q29xDone.slice (a:=30) (m:=6) (by decide +kernel)).cover
+def z194 : Cubes := (q38xInput.drop 165)
+theorem z194Ok : Cover pMiddleTwo .post 104 z194 :=
+  (q38xDone.slice (offset:=165) (m:=104) (by decide +kernel)).apply (z189Ok.routeTo (v:=(q38xLeft.drop 165)) (code:=0x006a006900650060005f00580050004b004a004900470038003500340033022600300222002d002a002200210020010b0183010600fe021a00f6017e021900160177001301700216000f00de020e020d020c020b0208000c000b0205020401fd01f600c600c501f201f10009000801e901e701e2015f00030081015c01de01580156015501540150014c014b014a00a701460145007f01bf013e013d01b50138013701af01ac012f012e0095012d01a701a5012b01a0019f01980197012501940193012200880121011f000101910000) (by decide +kernel) (by decide +kernel)) (z189Ok.routeTo (v:=(q38xRight.drop 165)) (code:=0x006c006b0068006700660059005a004f004e004d004c0039003e003d003c0227004401130043002b00230028002601100220010700ff021b01000180021c001c017a00ec0171021800100213020f02120211021000e1001200110207020601fe01ff00c701f501f401f300c200c101ea01e801ec01600005000401e101e001590157015b015a0151014f014e015201ce0148014701c801420141014401ba013a013901b301b0013301320136013501ab01a8012c01a20129019c019b0126019601950123008a012401200075011d0190) (by decide +kernel) (by decide +kernel))
+def z195 : Cubes := (q40xInput.drop 397)
+theorem z195Ok : Cover pMiddleTwo .post 103 z195 :=
+  (q40xDone.slice (offset:=397) (m:=103) (by decide +kernel)).apply (z189Ok.routeTo (v:=(q40xLeft.drop 397)) (code:=0x018f018e018d018c018b018a01890188006301870118022800410036022500310223018401110027010c001e021f0108021d001a0104010200fc00f9017c021400df00db0209016400d00202020000cb01fb01f901f700c900c800c301ef01ed00c001e501e3015e0007015d00bd01dc01da00bc01d801d6015301d401d200b101d101cf00ae014900a901cd01cb00a400a201c900a0009e01c40140013f009d01c0009b013c013b009801bb01b801b601b101ad01a901a60090012a01a3008e008c0127011e011c011b00820119) (by decide +kernel) (by decide +kernel)) (z189Ok.routeTo (v:=(q40xRight.drop 397)) (code:=0x00740073007200710070006f006e006d0064005e005b022900420037011200320224002c02210029010d001f010a0109021e001b0105010300fd00fb0015021500e000dd020a000a00d10203020100cc01fc01fa01f800ca016100c401f001ee01eb01e601e400bf00be000601df01dd01db01d900bb01d700ba00b601d300b200b001d000af00ad00aa00a801cc00a500a301ca00a1009f01c5007901c301c201c1009c009a01be01bd01bc009601b701b201ae01aa00920091008f01a4007d008d008b008500840083011a007c) (by decide +kernel) (by decide +kernel))
+def z196 : Cubes := (q44xInput.drop 74)
+theorem z196Ok : Cover pMiddleTwo .post 70 z196 :=
+  (q44xDone.slice (offset:=74) (m:=70) (by decide +kernel)).apply (z189Ok.routeTo (v:=(q44xLeft.drop 74)) (code:=0x0061005c00560186011701160051011501850045003f003a002e010f010e01820101018100f7017f00f300f1017d00f0017900ef017601750173017200ea00e800e6016e016d00e300e200da016a016900d800d700d600d40166016500d2016200ce00cd00b800b7014d00b300ab00a601c601430099009701340130009400930128019d0199008901920086) (by decide +kernel) (by decide +kernel)) (z189Ok.routeTo (v:=(q44xRight.drop 74)) (code:=0x0062005d005700550054005300520048011400460040003b002f00250024001d0019001800fa00f800f500f400f20017017b0014017800ee00ed0174021700eb00e900e7016f00e500e400dc016c016b000e000d00d900d50168016700d3016300cf007b00b901d500b500b400ac0080007a01c7007801b901b401310077007e01a1019e019a007600870002) (by decide +kernel) (by decide +kernel))
+def z197 : Cubes := z190.append 59 z191
+theorem z197Ok : Cover pMiddleTwo .post 75 z197 :=
+  z190Ok.append z191Ok
+def z198 : Cubes := z192.append 6 z193
+theorem z198Ok : Cover pMiddleTwo .post 12 z198 :=
+  z192Ok.append z193Ok
+def z199 : Cubes := z194.append 104 z195
+theorem z199Ok : Cover pMiddleTwo .post 207 z199 :=
+  z194Ok.append z195Ok
+def z200 : Cubes := z197.append 75 z198
+theorem z200Ok : Cover pMiddleTwo .post 87 z200 :=
+  z197Ok.append z198Ok
+def z201 : Cubes := z199.append 207 z196
+theorem z201Ok : Cover pMiddleTwo .post 277 z201 :=
+  z199Ok.append z196Ok
+def z202 : Cubes := z200.append 87 z201
+theorem z202Ok : Cover pMiddleTwo .post 364 z202 :=
+  z200Ok.append z201Ok
+def z203 : Cubes := (q15xInput.drop 16)
+theorem z203Ok : Cover pMiddleTwo .post 121 z203 :=
+  (q15xDone.slice (a:=16) (m:=121) (by decide +kernel)).cover
+def z204 : Cubes := (q28xInput.drop 46)
+theorem z204Ok : Cover pMiddleTwo .post 6 z204 :=
+  (q28xDone.slice (a:=46) (m:=6) (by decide +kernel)).cover
+def z205 : Cubes := (q29xInput.drop 36)
+theorem z205Ok : Cover pMiddleTwo .post 3 z205 :=
+  (q29xDone.slice (a:=36) (m:=3) (by decide +kernel)).cover
+def z206 : Cubes := (q38xInput.drop 269)
+theorem z206Ok : Cover pMiddleTwo .post 70 z206 :=
+  (q38xDone.slice (offset:=269) (m:=70) (by decide +kernel)).apply (z202Ok.routeTo (v:=(q38xLeft.drop 269)) (code:=0x0042003a0034003300ba002e002a002900230022001f001e01680015001300120011000c011801160115000a00060004015d01550151014900000142013e013a00fc00fb008800f400f300f2005000eb00ea0137013600e600e500e400e300dd00dc00d600d500d400cf00ce012e00cc006a00ca012b00c500c401290054005d01260053005800c2005200c0) (by decide +kernel) (by decide +kernel)) (z202Ok.routeTo (v:=(q38xRight.drop 269)) (code:=0x0043003e0035003600380037002c002b0026002500240027011b0018001400170016000d01610162011a001900080005015e015c0153014e0001014301440091010000ff008c00f700f600f9008200ee00ed01390138007b00e800e700e900e000df00da00d900db00d100d0012f00cd006e00cb00c700c900c8012a0128006001270059005a00c3005700c1) (by decide +kernel) (by decide +kernel))
+def z207 : Cubes := (q40xInput.drop 500)
+theorem z207Ok : Cover pMiddleTwo .post 12 z207 :=
+  (q40xDone.slice (offset:=500) (m:=12) (by decide +kernel)).apply (z202Ok.routeTo (v:=(q40xLeft.drop 500)) (code:=0x007200d3006f006d006b0068006500630061005e005b00bf) (by decide +kernel) (by decide +kernel)) (z202Ok.routeTo (v:=(q40xRight.drop 500)) (code:=0x007300710070004d006c0069006600640062005f005c0051) (by decide +kernel) (by decide +kernel))
+def z208 : Cubes := (q41xInput.drop 0)
+theorem z208Ok : Cover pMiddleTwo .post 60 z208 :=
+  (q41xDone.slice (offset:=0) (m:=60) (by decide +kernel)).apply (z202Ok.routeTo (v:=(q41xLeft.drop 0)) (code:=0x012501240123012201210120011f0040011e003900bb011c016a00200169001c016600b6000f016400b300ac01140113010b015a00a301580156015400030107014f014c014a0148010601450098013f0096010300930102013c00fd00fa008a0086008400f00080007e007c007900e200e100de00750132) (by decide +kernel) (by decide +kernel)) (z202Ok.routeTo (v:=(q41xRight.drop 0)) (code:=0x004a0049004800470046004500440041003f00bd016b002d0028002100b9001d016700b7001000b50160015f0009000700a5015b00a40159015700a0009f00020150014d014b009b014701460141014000970095009400920090008f008e008b0087008500f10081007f007d007a00780135013400760133) (by decide +kernel) (by decide +kernel))
+def z209 : Cubes := (q44xInput.drop 144)
+theorem z209Ok : Cover pMiddleTwo .post 40 z209 :=
+  (q44xDone.slice (offset:=144) (m:=40) (by decide +kernel)).apply (z202Ok.routeTo (v:=(q44xLeft.drop 144)) (code:=0x003c00be00bc011d002f016500b80163011900b100af011700ad0112011100a700a6010f010d010a010800a1009e009c00990104010100fe00f800f500ef00ec0077007400d700d20130012d006700c6) (by decide +kernel) (by decide +kernel)) (z202Ok.routeTo (v:=(q44xRight.drop 144)) (code:=0x003d003b003200310030001b001a00b4000e000b00b200b000ae00ab00aa00a900a80110010e010c010900a20152009d009a0105013d013b008d008900830056004f004e00d801310055004c012c004b) (by decide +kernel) (by decide +kernel))
+def z210 : Cubes := z203.append 121 z204
+theorem z210Ok : Cover pMiddleTwo .post 127 z210 :=
+  z203Ok.append z204Ok
+def z211 : Cubes := z205.append 3 z206
+theorem z211Ok : Cover pMiddleTwo .post 73 z211 :=
+  z205Ok.append z206Ok
+def z212 : Cubes := z207.append 12 z208
+theorem z212Ok : Cover pMiddleTwo .post 72 z212 :=
+  z207Ok.append z208Ok
+def z213 : Cubes := z210.append 127 z211
+theorem z213Ok : Cover pMiddleTwo .post 200 z213 :=
+  z210Ok.append z211Ok
+def z214 : Cubes := z212.append 72 z209
+theorem z214Ok : Cover pMiddleTwo .post 112 z214 :=
+  z212Ok.append z209Ok
+def z215 : Cubes := z213.append 200 z214
+theorem z215Ok : Cover pMiddleTwo .post 312 z215 :=
+  z213Ok.append z214Ok
+def z216 : Cubes := (q15xInput.drop 137)
+theorem z216Ok : Cover pMiddleTwo .post 48 z216 :=
+  (q15xDone.slice (a:=137) (m:=48) (by decide +kernel)).cover
+def z217 : Cubes := (q29xInput.drop 39)
+theorem z217Ok : Cover pMiddleTwo .post 4 z217 :=
+  (q29xDone.slice (a:=39) (m:=4) (by decide +kernel)).cover
+def z218 : Cubes := (q38xInput.drop 339)
+theorem z218Ok : Cover pMiddleTwo .post 43 z218 :=
+  (q38xDone.slice (offset:=339) (m:=43) (by decide +kernel)).apply (z215Ok.routeTo (v:=(q38xLeft.drop 339)) (code:=0x0027001d0019001500c500140013013401330105000900bd010100b9012c0129012300f400ee00ed00e900e800e6011c00e200a5011a00df00de011800db007c00d900d60080011500d3011300cf00cc008900ca0086) (by decide +kernel) (by decide +kernel)) (z215Ok.routeTo (v:=(q38xRight.drop 339)) (code:=0x002b001e001a001600180017001b013600c60106000a00c0010300070130012a012400f600ad00ef011e00ea00eb011d00e300a8011b00e000e1011900dc00a100da00d7011600d400d5011400d100cd008a00cb0087) (by decide +kernel) (by decide +kernel))
+def z219 : Cubes := (q41xInput.drop 60)
+theorem z219Ok : Cover pMiddleTwo .post 48 z219 :=
+  (q41xDone.slice (offset:=60) (m:=48) (by decide +kernel)).apply (z215Ok.routeTo (v:=(q41xLeft.drop 60)) (code:=0x010f010e010d010c010b010a00320109010701370135000f010400be0131012d00fa000400f90127012500f300f200f000ec011f00e700e400a600a300dd009f009c009a00d80097009500d20092009000ce008e008d008b00c90084008200c8) (by decide +kernel) (by decide +kernel)) (z215Ok.routeTo (v:=(q41xRight.drop 60)) (code:=0x006e00630058004d004200370034002c001f001c00c40010000e00bf0132012e012b00b2000301280126012200ae00f100ac007e00a900e500a700a400a200a0009d009b009900980096009400930091008f01110110008c008800850083007f) (by decide +kernel) (by decide +kernel))
+def z220 : Cubes := (q44xInput.drop 184)
+theorem z220Ok : Cover pMiddleTwo .post 65 z220 :=
+  (q44xDone.slice (offset:=184) (m:=65) (by decide +kernel)).apply (z215Ok.routeTo (v:=(q44xLeft.drop 184)) (code:=0x0077007400730071006f006c00690068006600640061005e005d005b00590056005300520050004e004b00480047004500430040003d003c003a003800350031002f002d002900c7010800240022002000c300c2000b00c1010200bb00ff00b700fe00fc012f00fb00b500b300f800af00f700f50121012000aa009e011700d00112) (by decide +kernel) (by decide +kernel)) (z215Ok.routeTo (v:=(q44xRight.drop 184)) (code:=0x00780076007500720070006d006b006a0067006500620060005f005c005a0057005500540051004f004c004a0049004600440041003f003e003b0039003600330030002e002a0028002600250023002100120011000d000c000800bc010000ba00b800fd0006000500b600b400b100b0000200010000008100ab007d007b007a0079) (by decide +kernel) (by decide +kernel))
+def z221 : Cubes := z216.append 48 z217
+theorem z221Ok : Cover pMiddleTwo .post 52 z221 :=
+  z216Ok.append z217Ok
+def z222 : Cubes := z218.append 43 z219
+theorem z222Ok : Cover pMiddleTwo .post 91 z222 :=
+  z218Ok.append z219Ok
+def z223 : Cubes := z221.append 52 z222
+theorem z223Ok : Cover pMiddleTwo .post 143 z223 :=
+  z221Ok.append z222Ok
+def z224 : Cubes := z223.append 143 z220
+theorem z224Ok : Cover pMiddleTwo .post 208 z224 :=
+  z223Ok.append z220Ok
+def z225 : Cubes := (q15xInput.drop 185)
+theorem z225Ok : Cover pMiddleTwo .post 7 z225 :=
+  (q15xDone.slice (a:=185) (m:=7) (by decide +kernel)).cover
+def z226 : Cubes := (q16xInput.drop 0)
+theorem z226Ok : Cover pMiddleTwo .post 22 z226 :=
+  (q16xDone.slice (a:=0) (m:=22) (by decide +kernel)).cover
+def z227 : Cubes := (q28xInput.drop 52)
+theorem z227Ok : Cover pMiddleTwo .post 6 z227 :=
+  (q28xDone.slice (a:=52) (m:=6) (by decide +kernel)).cover
+def z228 : Cubes := (q29xInput.drop 43)
+theorem z228Ok : Cover pMiddleTwo .post 1 z228 :=
+  (q29xDone.slice (a:=43) (m:=1) (by decide +kernel)).cover
+def z229 : Cubes := (q38xInput.drop 382)
+theorem z229Ok : Cover pMiddleTwo .post 21 z229 :=
+  (q38xDone.slice (offset:=382) (m:=21) (by decide +kernel)).apply (z224Ok.routeTo (v:=(q38xLeft.drop 382)) (code:=0x0012000d000a005b000600a30004007e009600790094009300740071003f006d006a0090006700330064) (by decide +kernel) (by decide +kernel)) (z224Ok.routeTo (v:=(q38xRight.drop 382)) (code:=0x0013000f000b005c000700a4000500800097007a00950075007600720045006f006b00390068008f0065) (by decide +kernel) (by decide +kernel))
+def z230 : Cubes := (q41xInput.drop 108)
+theorem z230Ok : Cover pMiddleTwo .post 57 z230 :=
+  (q41xDone.slice (offset:=108) (m:=57) (by decide +kernel)).apply (z224Ok.routeTo (v:=(q41xLeft.drop 108)) (code:=0x002d00cc008e002900c7008d002500c2008c002100bd008b001d00b8008a001900b30089001500af008700ad00a9008600a6008200a500a100a0009e009d009c007f009a007c007b004d0077004b004900730046004300700040006e006c003d003b0069006600630036006200610060005f) (by decide +kernel) (by decide +kernel)) (z224Ok.routeTo (v:=(q41xRight.drop 108)) (code:=0x002f00cd00cb002b00c800c6002700c300c1002300be00bc001f00b900b7001b00b400b2001700b000ae001100aa00a800a70083000800a20051009f00030002009b0050007d004f004e0078004c004a004800470044004200410092003e0091003c003a0038003700320035003400310030) (by decide +kernel) (by decide +kernel))
+def z231 : Cubes := (q44xInput.drop 249)
+theorem z231Ok : Cover pMiddleTwo .post 26 z231 :=
+  (q44xDone.slice (offset:=249) (m:=26) (by decide +kernel)).apply (z224Ok.routeTo (v:=(q44xLeft.drop 249)) (code:=0x00cf00ce00ca00c900c500c400c000bf00bb00ba00b600b500b1008800ac00ab005d0085005a0084005700550081005200990098) (by decide +kernel) (by decide +kernel)) (z224Ok.routeTo (v:=(q44xRight.drop 249)) (code:=0x002e002c002a00280026002400220020001e001c001a0018001600140010005e000e000c00090059005800560054005300010000) (by decide +kernel) (by decide +kernel))
+def z232 : Cubes := z225.append 7 z226
+theorem z232Ok : Cover pMiddleTwo .post 29 z232 :=
+  z225Ok.append z226Ok
+def z233 : Cubes := z227.append 6 z228
+theorem z233Ok : Cover pMiddleTwo .post 7 z233 :=
+  z227Ok.append z228Ok
+def z234 : Cubes := z229.append 21 z230
+theorem z234Ok : Cover pMiddleTwo .post 78 z234 :=
+  z229Ok.append z230Ok
+def z235 : Cubes := z232.append 29 z233
+theorem z235Ok : Cover pMiddleTwo .post 36 z235 :=
+  z232Ok.append z233Ok
+def z236 : Cubes := z234.append 78 z231
+theorem z236Ok : Cover pMiddleTwo .post 104 z236 :=
+  z234Ok.append z231Ok
+def z237 : Cubes := z235.append 36 z236
+theorem z237Ok : Cover pMiddleTwo .post 140 z237 :=
+  z235Ok.append z236Ok
+def z238 : Cubes := (q16xInput.drop 22)
+theorem z238Ok : Cover pMiddleTwo .post 18 z238 :=
+  (q16xDone.slice (a:=22) (m:=18) (by decide +kernel)).cover
+def z239 : Cubes := (q28xInput.drop 58)
+theorem z239Ok : Cover pMiddleTwo .post 2 z239 :=
+  (q28xDone.slice (a:=58) (m:=2) (by decide +kernel)).cover
+def z240 : Cubes := (q29xInput.drop 44)
+theorem z240Ok : Cover pMiddleTwo .post 2 z240 :=
+  (q29xDone.slice (a:=44) (m:=2) (by decide +kernel)).cover
+def z241 : Cubes := (q38xInput.drop 403)
+theorem z241Ok : Cover pMiddleTwo .post 17 z241 :=
+  (q38xDone.slice (offset:=403) (m:=17) (by decide +kernel)).apply (z237Ok.routeTo (v:=(q38xLeft.drop 403)) (code:=0x00050001007900780052005100500072004d004a0047004400410026003f001d003a) (by decide +kernel) (by decide +kernel)) (z237Ok.routeTo (v:=(q38xRight.drop 403)) (code:=0x00070002007b007a0053005400560073004e004b004800450042002800400025003b) (by decide +kernel) (by decide +kernel))
+def z242 : Cubes := (q41xInput.drop 165)
+theorem z242Ok : Cover pMiddleTwo .post 34 z242 :=
+  (q41xDone.slice (offset:=165) (m:=34) (by decide +kernel)).apply (z237Ok.routeTo (v:=(q41xLeft.drop 165)) (code:=0x008a006f0088006c00860069008400660082006300800060007e005d007c005a007600580057007500740055004f0030004c002e00490046002a00430027003e003c0039) (by decide +kernel) (by decide +kernel)) (z237Ok.routeTo (v:=(q41xRight.drop 165)) (code:=0x008b00700089006d0087006a008500670083006400810061007f005e007d005b00770059000000340033003200310022002f0021002c002b001f0029001e0024003d0023) (by decide +kernel) (by decide +kernel))
+def z243 : Cubes := (q44xInput.drop 275)
+theorem z243Ok : Cover pMiddleTwo .post 19 z243 :=
+  (q44xDone.slice (offset:=275) (m:=19) (by decide +kernel)).apply (z237Ok.routeTo (v:=(q44xLeft.drop 275)) (code:=0x001b00710018006e0015006b00120068000f0065000c00620009005f0038005c00370035002d) (by decide +kernel) (by decide +kernel)) (z237Ok.routeTo (v:=(q44xRight.drop 275)) (code:=0x001c001a0019001700160014001300110010000e000d000b000a000800060004000300360020) (by decide +kernel) (by decide +kernel))
+def z244 : Cubes := z238.append 18 z239
+theorem z244Ok : Cover pMiddleTwo .post 20 z244 :=
+  z238Ok.append z239Ok
+def z245 : Cubes := z240.append 2 z241
+theorem z245Ok : Cover pMiddleTwo .post 19 z245 :=
+  z240Ok.append z241Ok
+def z246 : Cubes := z242.append 34 z243
+theorem z246Ok : Cover pMiddleTwo .post 53 z246 :=
+  z242Ok.append z243Ok
+def z247 : Cubes := z244.append 20 z245
+theorem z247Ok : Cover pMiddleTwo .post 39 z247 :=
+  z244Ok.append z245Ok
+def z248 : Cubes := z247.append 39 z246
+theorem z248Ok : Cover pMiddleTwo .post 92 z248 :=
+  z247Ok.append z246Ok
+def z249 : Cubes := (q16xInput.drop 40)
+theorem z249Ok : Cover pMiddleTwo .post 7 z249 :=
+  (q16xDone.slice (a:=40) (m:=7) (by decide +kernel)).cover
+def z250 : Cubes := (q28xInput.drop 60)
+theorem z250Ok : Cover pMiddleTwo .post 3 z250 :=
+  (q28xDone.slice (a:=60) (m:=3) (by decide +kernel)).cover
+def z251 : Cubes := (q38xInput.drop 420)
+theorem z251Ok : Cover pMiddleTwo .post 9 z251 :=
+  (q38xDone.slice (offset:=420) (m:=9) (by decide +kernel)).apply (z248Ok.routeTo (v:=(q38xLeft.drop 420)) (code:=0x000200350022002100310049001b002b002a) (by decide +kernel) (by decide +kernel)) (z248Ok.routeTo (v:=(q38xRight.drop 420)) (code:=0x0003003600330034001f002f001c002d001a) (by decide +kernel) (by decide +kernel))
+def z252 : Cubes := (q41xInput.drop 199)
+theorem z252Ok : Cover pMiddleTwo .post 29 z252 :=
+  (q41xDone.slice (offset:=199) (m:=29) (by decide +kernel)).apply (z248Ok.routeTo (v:=(q41xLeft.drop 199)) (code:=0x005a00470058004500560043005400410052003f0050003d004e003b004c0039004b004a0023003700320030002e002c00180029002800160027) (by decide +kernel) (by decide +kernel)) (z248Ok.routeTo (v:=(q41xRight.drop 199)) (code:=0x005b0048005900460057004400550042005300400051003e004f003c004d003a00000025002400380020001e001d001300190017001200150014) (by decide +kernel) (by decide +kernel))
+def z253 : Cubes := (q44xInput.drop 294)
+theorem z253Ok : Cover pMiddleTwo .post 8 z253 :=
+  (q44xDone.slice (offset:=294) (m:=8) (by decide +kernel)).apply (z248Ok.routeTo (v:=(q44xLeft.drop 294)) (code:=0x0010000e000c000a0008000600040026) (by decide +kernel) (by decide +kernel)) (z248Ok.routeTo (v:=(q44xRight.drop 294)) (code:=0x0011000f000d000b0009000700050001) (by decide +kernel) (by decide +kernel))
+def z254 : Cubes := z249.append 7 z250
+theorem z254Ok : Cover pMiddleTwo .post 10 z254 :=
+  z249Ok.append z250Ok
+def z255 : Cubes := z251.append 9 z252
+theorem z255Ok : Cover pMiddleTwo .post 38 z255 :=
+  z251Ok.append z252Ok
+def z256 : Cubes := z254.append 10 z255
+theorem z256Ok : Cover pMiddleTwo .post 48 z256 :=
+  z254Ok.append z255Ok
+def z257 : Cubes := z256.append 48 z253
+theorem z257Ok : Cover pMiddleTwo .post 56 z257 :=
+  z256Ok.append z253Ok
+def z258 : Cubes := (q16xInput.drop 47)
+theorem z258Ok : Cover pMiddleTwo .post 2 z258 :=
+  (q16xDone.slice (a:=47) (m:=2) (by decide +kernel)).cover
+def z259 : Cubes := (q28xInput.drop 63)
+theorem z259Ok : Cover pMiddleTwo .post 4 z259 :=
+  (q28xDone.slice (a:=63) (m:=4) (by decide +kernel)).cover
+def z260 : Cubes := (q38xInput.drop 429)
+theorem z260Ok : Cover pMiddleTwo .post 3 z260 :=
+  (q38xDone.slice (offset:=429) (m:=3) (by decide +kernel)).apply (z257Ok.routeTo (v:=(q38xLeft.drop 429)) (code:=0x001e00100015) (by decide +kernel) (by decide +kernel)) (z257Ok.routeTo (v:=(q38xRight.drop 429)) (code:=0x001f00110016) (by decide +kernel) (by decide +kernel))
+def z261 : Cubes := (q41xInput.drop 228)
+theorem z261Ok : Cover pMiddleTwo .post 24 z261 :=
+  (q41xDone.slice (offset:=228) (m:=24) (by decide +kernel)).apply (z257Ok.routeTo (v:=(q41xLeft.drop 228)) (code:=0x0037002e0036002c0035002a0034002800330026003200240031002200300020001c001b001a0019000b001700140013) (by decide +kernel) (by decide +kernel)) (z257Ok.routeTo (v:=(q41xRight.drop 228)) (code:=0x0006002f0005002d0004002b0003002900020027000100250000002300120021001d000f000e000d000c000a00080007) (by decide +kernel) (by decide +kernel))
+def z262 : Cubes := (q44xInput.drop 302)
+theorem z262Ok : Cover pMiddleTwo .post 1 z262 :=
+  (q44xDone.slice (offset:=302) (m:=1) (by decide +kernel)).apply (z257Ok.routeTo (v:=(q44xLeft.drop 302)) (code:=0x0018) (by decide +kernel) (by decide +kernel)) (z257Ok.routeTo (v:=(q44xRight.drop 302)) (code:=0x0009) (by decide +kernel) (by decide +kernel))
+def z263 : Cubes := z258.append 2 z259
+theorem z263Ok : Cover pMiddleTwo .post 6 z263 :=
+  z258Ok.append z259Ok
+def z264 : Cubes := z260.append 3 z261
+theorem z264Ok : Cover pMiddleTwo .post 27 z264 :=
+  z260Ok.append z261Ok
+def z265 : Cubes := z263.append 6 z264
+theorem z265Ok : Cover pMiddleTwo .post 33 z265 :=
+  z263Ok.append z264Ok
+def z266 : Cubes := z265.append 33 z262
+theorem z266Ok : Cover pMiddleTwo .post 34 z266 :=
+  z265Ok.append z262Ok
+def z267 : Cubes := (q16xInput.drop 49)
+theorem z267Ok : Cover pMiddleTwo .post 3 z267 :=
+  (q16xDone.slice (a:=49) (m:=3) (by decide +kernel)).cover
+def z268 : Cubes := (q28xInput.drop 67)
+theorem z268Ok : Cover pMiddleTwo .post 7 z268 :=
+  (q28xDone.slice (a:=67) (m:=7) (by decide +kernel)).cover
+def z269 : Cubes := (q32xInput.drop 0)
+theorem z269Ok : Cover pMiddleTwo .post 5 z269 :=
+  (q32xDone.slice (a:=0) (m:=5) (by decide +kernel)).cover
+def z270 : Cubes := (q38xInput.drop 432)
+theorem z270Ok : Cover pMiddleTwo .post 2 z270 :=
+  (q38xDone.slice (offset:=432) (m:=2) (by decide +kernel)).apply (z266Ok.routeTo (v:=(q38xLeft.drop 432)) (code:=0x0000000d) (by decide +kernel) (by decide +kernel)) (z266Ok.routeTo (v:=(q38xRight.drop 432)) (code:=0x0001000e) (by decide +kernel) (by decide +kernel))
+def z271 : Cubes := (q41xInput.drop 252)
+theorem z271Ok : Cover pMiddleTwo .post 15 z271 :=
+  (q41xDone.slice (offset:=252) (m:=15) (by decide +kernel)).apply (z266Ok.routeTo (v:=(q41xLeft.drop 252)) (code:=0x001f001d001b001900170015001300110010000f000c000b0006000a0009) (by decide +kernel) (by decide +kernel)) (z266Ok.routeTo (v:=(q41xRight.drop 252)) (code:=0x0020001e001c001a00180016001400120008000700210005000400030002) (by decide +kernel) (by decide +kernel))
+def z272 : Cubes := z267.append 3 z268
+theorem z272Ok : Cover pMiddleTwo .post 10 z272 :=
+  z267Ok.append z268Ok
+def z273 : Cubes := z269.append 5 z270
+theorem z273Ok : Cover pMiddleTwo .post 7 z273 :=
+  z269Ok.append z270Ok
+def z274 : Cubes := z272.append 10 z273
+theorem z274Ok : Cover pMiddleTwo .post 17 z274 :=
+  z272Ok.append z273Ok
+def z275 : Cubes := z274.append 17 z271
+theorem z275Ok : Cover pMiddleTwo .post 32 z275 :=
+  z274Ok.append z271Ok
+def z276 : Cubes := (q28xInput.drop 74)
+theorem z276Ok : Cover pMiddleTwo .post 11 z276 :=
+  (q28xDone.slice (a:=74) (m:=11) (by decide +kernel)).cover
+def z277 : Cubes := (q30xInput.drop 0)
+theorem z277Ok : Cover pMiddleTwo .post 2 z277 :=
+  (q30xDone.slice (a:=0) (m:=2) (by decide +kernel)).cover
+def z278 : Cubes := (q32xInput.drop 5)
+theorem z278Ok : Cover pMiddleTwo .post 3 z278 :=
+  (q32xDone.slice (a:=5) (m:=3) (by decide +kernel)).cover
+def z279 : Cubes := (q41xInput.drop 267)
+theorem z279Ok : Cover pMiddleTwo .post 16 z279 :=
+  (q41xDone.slice (offset:=267) (m:=16) (by decide +kernel)).apply (z275Ok.routeTo (v:=(q41xLeft.drop 267)) (code:=0x001f001e001d001c001b001a0019001800170016000f00150014001300120011) (by decide +kernel) (by decide +kernel)) (z275Ok.routeTo (v:=(q41xRight.drop 267)) (code:=0x000e000d000c000b000a00020001000000100009000800070006000500040003) (by decide +kernel) (by decide +kernel))
+def z280 : Cubes := z276.append 11 z277
+theorem z280Ok : Cover pMiddleTwo .post 13 z280 :=
+  z276Ok.append z277Ok
+def z281 : Cubes := z278.append 3 z279
+theorem z281Ok : Cover pMiddleTwo .post 19 z281 :=
+  z278Ok.append z279Ok
+def z282 : Cubes := z280.append 13 z281
+theorem z282Ok : Cover pMiddleTwo .post 32 z282 :=
+  z280Ok.append z281Ok
+def z283 : Cubes := (q28xInput.drop 85)
+theorem z283Ok : Cover pMiddleTwo .post 11 z283 :=
+  (q28xDone.slice (a:=85) (m:=11) (by decide +kernel)).cover
+def z284 : Cubes := (q30xInput.drop 2)
+theorem z284Ok : Cover pMiddleTwo .post 5 z284 :=
+  (q30xDone.slice (a:=2) (m:=5) (by decide +kernel)).cover
+def z285 : Cubes := (q41xInput.drop 283)
+theorem z285Ok : Cover pMiddleTwo .post 16 z285 :=
+  (q41xDone.slice (offset:=283) (m:=16) (by decide +kernel)).apply (z282Ok.routeTo (v:=(q41xLeft.drop 283)) (code:=0x001f001e001d001c001b001a0019001800170016001500140013001200110010) (by decide +kernel) (by decide +kernel)) (z282Ok.routeTo (v:=(q41xRight.drop 283)) (code:=0x000f000e000d000c000b000a0009000800070006000500040003000200010000) (by decide +kernel) (by decide +kernel))
+def z286 : Cubes := z283.append 11 z284
+theorem z286Ok : Cover pMiddleTwo .post 16 z286 :=
+  z283Ok.append z284Ok
+def z287 : Cubes := z286.append 16 z285
+theorem z287Ok : Cover pMiddleTwo .post 32 z287 :=
+  z286Ok.append z285Ok
+def z288 : Cubes := (q28xInput.drop 96)
+theorem z288Ok : Cover pMiddleTwo .post 11 z288 :=
+  (q28xDone.slice (a:=96) (m:=11) (by decide +kernel)).cover
+def z289 : Cubes := (q30xInput.drop 7)
+theorem z289Ok : Cover pMiddleTwo .post 5 z289 :=
+  (q30xDone.slice (a:=7) (m:=5) (by decide +kernel)).cover
+def z290 : Cubes := (q41xInput.drop 299)
+theorem z290Ok : Cover pMiddleTwo .post 16 z290 :=
+  (q41xDone.slice (offset:=299) (m:=16) (by decide +kernel)).apply (z287Ok.routeTo (v:=(q41xLeft.drop 299)) (code:=0x001f001e001d001c001b001a0019001800170016001500140013001200110010) (by decide +kernel) (by decide +kernel)) (z287Ok.routeTo (v:=(q41xRight.drop 299)) (code:=0x000f000e000d000c000b000a0009000800070006000500040003000200010000) (by decide +kernel) (by decide +kernel))
+def z291 : Cubes := z288.append 11 z289
+theorem z291Ok : Cover pMiddleTwo .post 16 z291 :=
+  z288Ok.append z289Ok
+def z292 : Cubes := z291.append 16 z290
+theorem z292Ok : Cover pMiddleTwo .post 32 z292 :=
+  z291Ok.append z290Ok
+def z293 : Cubes := (q41xInput.drop 315)
+theorem z293Ok : Cover pMiddleTwo .post 16 z293 :=
+  (q41xDone.slice (offset:=315) (m:=16) (by decide +kernel)).apply (z292Ok.routeTo (v:=(q41xLeft.drop 315)) (code:=0x001f001e001d001c001b001a0019001800170016001500140013001200110010) (by decide +kernel) (by decide +kernel)) (z292Ok.routeTo (v:=(q41xRight.drop 315)) (code:=0x000f000e000d000c000b000a0009000800070006000500040003000200010000) (by decide +kernel) (by decide +kernel))
+def z294 : Cubes := (q38xInput.drop 434)
+theorem z294Ok : Cover pMiddleTwo .post 8 z294 :=
+  (q38xDone.slice (offset:=434) (m:=8) (by decide +kernel)).apply (z293Ok.routeTo (v:=(q38xLeft.drop 434)) (code:=0x000e000c000a00080006000400020000) (by decide +kernel) (by decide +kernel)) (z293Ok.routeTo (v:=(q38xRight.drop 434)) (code:=0x000f000d000b00090007000500030001) (by decide +kernel) (by decide +kernel))
+def z295 : Cubes := (q38xInput.drop 442)
+theorem z295Ok : Cover pMiddleTwo .post 4 z295 :=
+  (q38xDone.slice (offset:=442) (m:=4) (by decide +kernel)).apply (z294Ok.routeTo (v:=(q38xLeft.drop 442)) (code:=0x0006000400020000) (by decide +kernel) (by decide +kernel)) (z294Ok.routeTo (v:=(q38xRight.drop 442)) (code:=0x0007000500030001) (by decide +kernel) (by decide +kernel))
+def z296 : Cubes := (q38xInput.drop 446)
+theorem z296Ok : Cover pMiddleTwo .post 2 z296 :=
+  (q38xDone.slice (offset:=446) (m:=2) (by decide +kernel)).apply (z295Ok.routeTo (v:=(q38xLeft.drop 446)) (code:=0x00020000) (by decide +kernel) (by decide +kernel)) (z295Ok.routeTo (v:=(q38xRight.drop 446)) (code:=0x00030001) (by decide +kernel) (by decide +kernel))
+def z297 : Cubes := (q38xInput.drop 448)
+theorem z297Ok : Cover pMiddleTwo .post 1 z297 :=
+  (q38xDone.slice (offset:=448) (m:=1) (by decide +kernel)).apply (z296Ok.routeTo (v:=(q38xLeft.drop 448)) (code:=0x0000) (by decide +kernel) (by decide +kernel)) (z296Ok.routeTo (v:=(q38xRight.drop 448)) (code:=0x0001) (by decide +kernel) (by decide +kernel))
+theorem complete : Certified pMiddleTwo .post (start pMiddleTwo .post) :=
+  z297Ok.root (i:=0) (by decide +kernel) (by decide +kernel)
+end FreeOrder.FullInfo.Packed.GenTwoPost

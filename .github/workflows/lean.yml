@@ -1,0 +1,240 @@
+name: Lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        working-directory: certificate
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Verify the inputs and rational estimates
+        run: |
+          sha256sum --check SHA256SUMS
+          python3 verify-clock.py
+      - name: Reproduce the interval computation
+        run: |
+          cd proof
+          clang++ -std=c++20 -O3 -fno-fast-math -ffp-contract=off -pthread verify.cpp -o verify
+          ./verify
+
+  base:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py base
+      - uses: actions/upload-artifact@v4
+        with:
+          name: base
+          path: base.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  pages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    needs: [base]
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "base"
+          path: checkpoints
+          merge-multiple: true
+      - name: Restore verified imports from this run
+        run: |
+          for archive in checkpoints/*.tar.zst; do
+            tar --zstd -xf "$archive"
+            unlink "$archive"
+          done
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py pages
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages
+          path: pages.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  theory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    needs: [base]
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "base"
+          path: checkpoints
+          merge-multiple: true
+      - name: Restore verified imports from this run
+        run: |
+          for archive in checkpoints/*.tar.zst; do
+            tar --zstd -xf "$archive"
+            unlink "$archive"
+          done
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py theory
+      - uses: actions/upload-artifact@v4
+        with:
+          name: theory
+          path: theory.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  subdivisions:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    needs: [pages]
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        batch: [leaf-0, leaf-1, leaf-2, leaf-3, leaf-4, leaf-5, leaf-6, leaf-7, leaf-8, leaf-9, leaf-10, leaf-11, leaf-12, leaf-13, leaf-14, leaf-15, leaf-16, leaf-17, leaf-18, leaf-19, leaf-20, leaf-21, leaf-22, leaf-23, leaf-24, leaf-25, leaf-26, leaf-27, leaf-28, leaf-29, leaf-30, leaf-31, leaf-32, leaf-33, leaf-34, leaf-35, leaf-36, leaf-37, leaf-38, leaf-39, leaf-40, leaf-41, leaf-42, leaf-43, leaf-44, leaf-45, leaf-46, leaf-47, leaf-48, leaf-49, leaf-50, leaf-51, leaf-52, leaf-53, leaf-54, leaf-55, leaf-56, leaf-57, leaf-58, leaf-59, leaf-60, leaf-61, leaf-62, leaf-63]
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "@(base|pages)"
+          path: checkpoints
+          merge-multiple: true
+      - name: Restore verified imports from this run
+        run: |
+          for archive in checkpoints/*.tar.zst; do
+            tar --zstd -xf "$archive"
+            unlink "$archive"
+          done
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.batch }}
+          path: ${{ matrix.batch }}.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    needs: [subdivisions]
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        batch: [root-0, root-1, root-2, root-3, root-4, root-5, root-6, root-7]
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "@(base|pages|leaf-*)"
+          path: checkpoints
+          merge-multiple: true
+      - name: Restore verified imports from this run
+        run: |
+          for archive in checkpoints/*.tar.zst; do
+            tar --zstd -xf "$archive"
+            unlink "$archive"
+          done
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py ${{ matrix.batch }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.batch }}
+          path: ${{ matrix.batch }}.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+          overwrite: true
+
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    needs: [assemble, theory]
+    env:
+      LEAN_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup-lean
+        with:
+          directory: .
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: "*"
+          path: checkpoints
+          merge-multiple: true
+      - name: Restore verified imports from this run
+        run: |
+          for archive in checkpoints/*.tar.zst; do
+            tar --zstd -xf "$archive"
+            unlink "$archive"
+          done
+      - name: Compile with the pinned Lean kernel
+        run: lake env python3 scripts/ci-build.py final
+      - name: Check public imports and transitive axiom dependencies
+        run: lake env lean --run scripts/CheckAxioms.lean
+      - name: Check the lower bound at the i.i.d. root
+        run: lake env lean scripts/Lower.lean
+      - name: Check the benchmark equality and both closed sample bounds
+        run: lake env lean scripts/Headline.lean

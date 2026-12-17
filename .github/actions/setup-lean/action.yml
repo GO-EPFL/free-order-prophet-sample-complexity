@@ -1,0 +1,22 @@
+name: Prepare Lean
+description: Install elan and fetch only the mathlib dependencies of this project
+inputs:
+  directory:
+    description: Lean project directory
+    required: true
+runs:
+  using: composite
+  steps:
+    - name: Prepare disk space and install elan
+      shell: bash
+      run: |
+        sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc
+        df -h .
+        free -h
+        curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+        sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+    - name: Fetch mathlib
+      working-directory: ${{ inputs.directory }}
+      shell: bash
+      run: ./scripts/mathlib-cache.sh
